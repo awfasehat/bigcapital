@@ -218,13 +218,6 @@ function OverdueInvoices() {
   );
 }
 
-const QUICK_ACTIONS = [
-  { label: '+ Invoice', to: '/invoices/new', primary: true },
-  { label: '+ Customer', to: '/customers/new' },
-  { label: '+ Expense', to: '/expenses/new' },
-  { label: 'Profit & loss', to: '/financial-reports/profit-loss-sheet' },
-];
-
 export function BerkaosDashboard() {
   const baseCurrency = useCurrentOrganizationBaseCurrency() || 'IDR';
   const pl = useMonthlyProfitLoss();
@@ -257,18 +250,6 @@ export function BerkaosDashboard() {
 
   return (
     <div className="bk-dashboard">
-      <div className="bk-dashboard__actions">
-        {QUICK_ACTIONS.map((a) => (
-          <Link
-            key={a.to}
-            to={a.to}
-            className={`bk-btn${a.primary ? ' is-primary' : ''}`}
-          >
-            {a.label}
-          </Link>
-        ))}
-      </div>
-
       <div className="bk-stats">
         <StatCard
           label="Receivables"

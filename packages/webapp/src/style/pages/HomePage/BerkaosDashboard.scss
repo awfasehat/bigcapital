@@ -26,12 +26,6 @@ $bk-gold: #c98a2d;
   .tone-indigo { color: $bk-indigo; }
   .tone-gold { color: $bk-gold; }
 
-  &__actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
   &__grid {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -39,34 +33,6 @@ $bk-gold: #c98a2d;
 
     @media (max-width: 1100px) {
       grid-template-columns: 1fr;
-    }
-  }
-}
-
-.bk-btn {
-  padding: 9px 12px;
-  border-radius: 9px;
-  border: 1px solid $bk-border;
-  background: $bk-card;
-  color: $bk-indigo;
-  font-weight: 600;
-  font-size: 13px;
-  text-decoration: none;
-
-  &:hover {
-    background: $bk-indigo-soft;
-    color: $bk-indigo;
-    text-decoration: none;
-  }
-
-  &.is-primary {
-    background: $bk-pink;
-    border-color: $bk-pink;
-    color: #fff;
-
-    &:hover {
-      background: darken($bk-pink, 6%);
-      color: #fff;
     }
   }
 }
