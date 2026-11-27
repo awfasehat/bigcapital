@@ -14,6 +14,8 @@ import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useAuthenticatedAccount } from '@/hooks/query';
 import { useAuthActions, useAuthOrganizationId } from '@/hooks/state';
 import { firstLettersArgs } from '@/utils';
+import { DRAWERS } from '@/constants/drawers';
+import { useDrawerActions } from '@/hooks/state/dashboard';
 
 /**
  * Dashboard topbar user.
@@ -24,6 +26,7 @@ function DashboardTopbarUser({
 }: Pick<WithDialogActionsProps, 'openDialog'>) {
   const history = useHistory();
   const { setLogout } = useAuthActions();
+  const { openDrawer } = useDrawerActions();
 
   // Retrieve authenticated user information.
   const { data: user } = useAuthenticatedAccount();
@@ -54,6 +57,18 @@ function DashboardTopbarUser({
                 </div>
               </div>
             }
+          />
+          <MenuDivider />
+          {/* Berkaos: workspace actions merged here from the sidebar head menu. */}
+          <MenuItem
+            icon={'list'}
+            text={<T id={'workspaces.view_all_workspaces'} />}
+            onClick={() => openDrawer(DRAWERS.ORGANIZATIONS_LIST)}
+          />
+          <MenuItem
+            icon={'plus'}
+            text={<T id={'workspaces.create_workspace'} />}
+            onClick={() => openDrawer(DRAWERS.CREATE_WORKSPACE)}
           />
           <MenuDivider />
           <MenuItem

@@ -241,107 +241,9 @@ body:not(.bp4-dark) {
   }
 }
 
-.bk-user-card {
-  border-top: 1px solid $bk-border;
-  padding-top: 10px;
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  &.is-collapsed {
-    flex-direction: column;
-  }
-
-  &__popover,
-  &__target {
-    flex: 1;
-    min-width: 0;
-    display: block !important;
-  }
-
-  &__main {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: none;
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
-    width: 100%;
-    min-width: 0;
-    text-align: left;
-    font: inherit;
-
-    .is-collapsed & {
-      justify-content: center;
-    }
-  }
-
-  &__avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: $bk-indigo-soft;
-    color: $bk-indigo;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  &__text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  &__name {
-    font-size: 13px;
-    font-weight: 700;
-    color: $bk-ink;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  &__role {
-    font-size: 11px;
-    color: $bk-ink-soft;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  &__logout {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 1px solid $bk-border;
-    background: $bk-card;
-    color: #e2445c;
-    border-radius: 8px;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 6px 8px;
-    cursor: pointer;
-    flex-shrink: 0;
-
-    .is-collapsed & {
-      width: 100%;
-      padding: 8px 0;
-    }
-  }
-}
-
 // No browser focus ring on mouse click; keep a soft ring for keyboard users.
 .bk-nav-item,
-.bk-sidebar__collapse,
-.bk-user-card__main,
-.bk-user-card__logout {
+.bk-sidebar__collapse {
   outline: none !important;
 
   &:focus-visible {
@@ -401,6 +303,18 @@ body:not(.bp4-dark) {
     font-size: 21px !important;
     font-weight: 700 !important;
     color: $bk-ink !important;
+  }
+
+  // Avatar: soft blue circle like the Super App user avatar.
+  .dashboard__topbar-user .bp4-button {
+    background: $bk-indigo-soft !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    .user-text {
+      color: $bk-indigo !important;
+      font-weight: 700;
+    }
   }
 
   .dashboard__topbar-navbar {

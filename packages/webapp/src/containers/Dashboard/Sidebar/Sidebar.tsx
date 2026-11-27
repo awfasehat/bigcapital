@@ -4,7 +4,6 @@ import { SidebarOverlayBinded } from '../SidebarOverlay';
 import { BerkaosIcon } from './BerkaosIcons';
 import { useMainSidebarMenu } from './hooks';
 import { SidebarContainer } from './SidebarContainer';
-import { SidebarHead } from './SidebarHead';
 import { SidebarMenu } from './SidebarMenu';
 import { withDashboard } from '@/containers/Dashboard/withDashboard';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
@@ -18,7 +17,8 @@ interface SidebarProps {
 
 /**
  * Dashboard sidebar.
- * Berkaos: Super App layout -> logo + collapse button, menu, user card at the bottom.
+ * Berkaos: Super App layout -> logo + collapse button, then the menu.
+ * The user/workspace menu lives in the top-right avatar (owner's choice).
  * @returns {JSX.Element}
  */
 function SidebarJSX({ sidebarExpended, toggleSidebarExpand }: SidebarProps) {
@@ -54,7 +54,6 @@ function SidebarJSX({ sidebarExpended, toggleSidebarExpand }: SidebarProps) {
 
         <div className="bk-sidebar__spacer" />
 
-        <SidebarHead collapsed={collapsed} />
         <SidebarFooterVersion />
       </div>
       <SidebarOverlayBinded />
