@@ -25,6 +25,7 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/src/components/Dashboard/DashboardSplitePane.tsx` | Sidebar 260px default (240-320), 74px when collapsed, new localStorage key `berkaos-dashboard-size` | Room for descriptions, Super App collapsed width |
 | `packages/webapp/index.html` (body), `public/preload-theme.js` | Removed the hardcoded `bp4-dark` body class; light mode by default, dark only if `localStorage.theme === 'dark'` | Upstream v0.25.48 always started in dark mode, which hid the Berkaos (light) theme |
 | `packages/webapp/src/constants/app.tsx` | `app_name` → "Berkaos Finance" | Browser tab title suffix |
+| `packages/webapp/src/components/Dashboard/DashboardTopbar/DashboardTopbar.tsx` | Removed the sidebar hamburger toggle and the user avatar (both moved to the sidebar); "Quick new" wrapped in `.bk-quick-new` for the pink style | Super App page header |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)

@@ -1,7 +1,6 @@
 import {
   Navbar,
   NavbarGroup,
-  NavbarDivider,
   Button,
   Classes,
   Tooltip,
@@ -13,10 +12,7 @@ import {
 import { Popover2 } from '@blueprintjs/popover2';
 import * as FF from 'fp-ts/function';
 import { useHistory } from 'react-router-dom';
-import {
-  DashboardHamburgerButton,
-  DashboardQuickSearchButton,
-} from './_components';
+import { DashboardQuickSearchButton } from './_components';
 import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
@@ -24,7 +20,6 @@ import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSear
 import { FormattedMessage as T, Icon, Hint, If } from '@/components';
 import DashboardBackLink from '@/components/Dashboard/DashboardBackLink';
 import DashboardBreadcrumbs from '@/components/Dashboard/DashboardBreadcrumbs';
-import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import {
@@ -76,10 +71,6 @@ function DashboardTopbar({
     history.push(`/custom_views/${editViewId}/edit`);
   };
 
-  const handleSidebarToggleBtn = () => {
-    toggleSidebarExpand();
-  };
-
   const handleNotificationsClick = () => {
     openDrawer(DRAWERS.NOTIFICATIONS);
   };
@@ -87,21 +78,7 @@ function DashboardTopbar({
   return (
     <div className="dashboard__topbar" data-testId={'dashboard-topbar'}>
       <div className="dashboard__topbar-left">
-        <div className="dashboard__topbar-sidebar-toggle">
-          <Tooltip
-            content={
-              !sidebarExpended ? (
-                <T id={'open_sidebar'} />
-              ) : (
-                <T id={'close_sidebar'} />
-              )
-            }
-            position={Position.RIGHT}
-          >
-            <DashboardHamburgerButton onClick={handleSidebarToggleBtn} />
-          </Tooltip>
-        </div>
-
+        {/* Berkaos: sidebar toggle removed (the sidebar has its own collapse button). */}
         <div className="dashboard__title">
           <h1>{pageTitle}</h1>
 
@@ -130,7 +107,9 @@ function DashboardTopbar({
         <Navbar className="dashboard__topbar-navbar">
           <NavbarGroup>
             <DashboardQuickSearchButton onClick={() => openGlobalSearch()} />
-            <QuickNewDropdown />
+            <span className="bk-quick-new">
+              <QuickNewDropdown />
+            </span>
             <Tooltip
               content={<T id={'notifications'} />}
               position={Position.BOTTOM}
@@ -194,13 +173,10 @@ function DashboardTopbar({
                 text={<T id={'help'} />}
               />
             </Popover2>
-            <NavbarDivider />
           </NavbarGroup>
         </Navbar>
 
-        <div className="dashboard__topbar-user">
-          <DashboardTopbarUser />
-        </div>
+        {/* Berkaos: user avatar removed (user card lives at the bottom of the sidebar). */}
       </div>
     </div>
   );
