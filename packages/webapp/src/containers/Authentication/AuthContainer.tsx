@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
+import { BerkaosLogo } from '@/components/Icons/BerkaosLogo';
 import styled from 'styled-components';
-import { Icon } from '@/components';
 
 interface AuthContainerProps {
   children: ReactNode;
@@ -11,7 +11,7 @@ export function AuthContainer({ children }: AuthContainerProps) {
     <AuthPage>
       <AuthInsider>
         <AuthLogo>
-          <Icon icon="bigcapital" height={37} width={214} />
+          <BerkaosLogo height={37} />
         </AuthLogo>
 
         {children}

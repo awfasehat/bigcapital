@@ -10,6 +10,8 @@ export enum ISidebarMenuItemType {
 }
 
 export interface ISidebarMenuItemCommon {
+  /** Berkaos: Blueprint icon name shown before the menu text. */
+  icon?: string;
   ability?: ISidebarMenuItemPermission | ISidebarMenuItemPermission[];
   permission?: ISidebarMenuItemPermission;
   feature?: string;

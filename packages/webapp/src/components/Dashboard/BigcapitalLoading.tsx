@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import { BerkaosLogo } from '@/components/Icons/BerkaosLogo';
 import React from 'react';
 import { Icon } from '@/components';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
@@ -29,7 +30,7 @@ export default function BigcapitalLoading({
             className="bigcapital-logo"
           />
         ) : (
-          <Icon icon="bigcapital" height={37} width={228} />
+          <BerkaosLogo height={37} />
         )}
       </div>
     </div>
