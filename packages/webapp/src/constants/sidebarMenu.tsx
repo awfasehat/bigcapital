@@ -38,6 +38,10 @@ export interface SidebarMenuItem {
   text: React.ReactNode;
   /** Berkaos: Blueprint icon name shown before the menu text. */
   icon?: string;
+  /** Berkaos: one-line description under the menu title. */
+  desc?: string;
+  /** Berkaos: stable id of a group (accordion state). */
+  groupKey?: string;
   type: ISidebarMenuItemType;
   disabled?: boolean;
   href?: string;
@@ -58,6 +62,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.homepage'} />,
     icon: 'home',
+    desc: 'Overview & quick links',
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/',
@@ -65,7 +70,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   },
   {
     text: <T id={'sidebar.ai_assistant'} />,
-    icon: 'lightbulb',
+    icon: 'ai',
+    desc: 'Ask about your business data',
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/ai',
@@ -78,10 +84,12 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.sales_inventory'} />,
     type: ISidebarMenuItemType.Group,
+    groupKey: 'sales_inventory',
     children: [
       {
         text: <T id={'sidebar.items'} />,
-        icon: 'box',
+        icon: 'items',
+        desc: 'Products, services & stock',
         type: ISidebarMenuItemType.Overlay,
         overlayId: ISidebarMenuOverlayIds.Items,
         children: [
@@ -173,7 +181,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.sales'} />,
-    icon: 'shop',
+    icon: 'sales',
+    desc: 'Invoices, estimates & payments in',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Sales,
     children: [
@@ -287,7 +296,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.purchases'} />,
-    icon: 'shopping-cart',
+    icon: 'purchases',
+    desc: 'Bills & payments out',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Purchases,
     children: [
@@ -360,7 +370,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.contacts'} />,
-    icon: 'people',
+    icon: 'contacts',
+    desc: 'Customers & vendors',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Contacts,
     children: [
@@ -420,10 +431,12 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.accounting'} />,
     type: ISidebarMenuItemType.Group,
+    groupKey: 'accounting',
     children: [
       {
         text: <T id={'sidebar.financial'} />,
-        icon: 'book',
+        icon: 'accounting',
+        desc: 'Chart of accounts & journals',
         type: ISidebarMenuItemType.Overlay,
         overlayId: ISidebarMenuOverlayIds.Financial,
         children: [
@@ -500,7 +513,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.banking'} />,
-    icon: 'bank-account',
+    icon: 'banking',
+    desc: 'Cash & bank accounts',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Cashflow,
     children: [
@@ -587,7 +601,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.expenses'} />,
-    icon: 'credit-card',
+    icon: 'expenses',
+    desc: 'Operational spending',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Expenses,
     children: [
@@ -628,7 +643,8 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.reports'} />,
-    icon: 'timeline-bar-chart',
+    icon: 'reports',
+    desc: 'Profit & loss, balance sheet, cash flow',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Reports,
     children: [
@@ -858,10 +874,12 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.system'} />,
     type: ISidebarMenuItemType.Group,
+    groupKey: 'system',
     children: [
       {
         text: <T id={'sidebar.preferences'} />,
-        icon: 'cog',
+        icon: 'settings',
+        desc: 'Company, users & taxes',
         href: '/preferences',
         type: ISidebarMenuItemType.Link,
         permission: {

@@ -1,5 +1,4 @@
 import {
-  Button,
   InputGroup,
   Popover,
   Menu,
@@ -26,6 +25,7 @@ import {
 } from '@/hooks/query';
 import { useAuthOrganizationId, useAuthActions } from '@/hooks/state';
 import { firstLettersArgs } from '@/utils';
+import { BerkaosIcon } from './BerkaosIcons';
 
 // Popover modifiers.
 const POPOVER_MODIFIERS = {
@@ -107,7 +107,10 @@ const DashboardSearchInput = styled(InputGroup)`
   }
 `;
 
-interface SidebarHeadProps extends Pick<WithDrawerActionsProps, 'openDrawer'> {}
+interface SidebarHeadProps extends Pick<WithDrawerActionsProps, 'openDrawer'> {
+  /** Berkaos: icon-only sidebar. */
+  collapsed?: boolean;
+}
 
 // The shared `Icon` ignores the legacy `size` prop (it wants `iconSize`) and
 // renders it as a DOM attribute; accepted here to preserve the current output.
@@ -121,6 +124,7 @@ const SidebarIcon = Icon as unknown as ComponentType<
 function SidebarHeadJSX({
   // #withDrawerActions
   openDrawer,
+  collapsed = false,
 }: SidebarHeadProps) {
   const metadata = useCurrentOrganizationMetadata();
   const { data: user } = useAuthenticatedAccount();
@@ -153,9 +157,12 @@ function SidebarHeadJSX({
   };
 
   return (
-    <div className="sidebar__head">
-      <div className="sidebar__head-organization">
+    // Berkaos: rendered as the Super App user card at the bottom of the sidebar.
+    <div className={`bk-user-card${collapsed ? ' is-collapsed' : ''}`}>
         <Popover
+          popoverClassName="bp4-dark"
+          className="bk-user-card__popover"
+          targetClassName="bk-user-card__target"
           modifiers={POPOVER_MODIFIERS}
           boundary={'window'}
           content={
@@ -322,29 +329,32 @@ function SidebarHeadJSX({
               />
             </DashboardOrganizationMenu>
           }
-          position={Position.BOTTOM}
+          position={Position.TOP_LEFT}
           minimal={true}
         >
-          <Button
-            className="title"
-            rightIcon={<SidebarIcon icon={'caret-down-16'} size={16} />}
-          >
-            {metadata?.name}
-          </Button>
+          <button type="button" className="bk-user-card__main" title={metadata?.name}>
+            <span className="bk-user-card__avatar">
+              {firstLettersArgs(user?.firstName || '', user?.lastName || '') || '?'}
+            </span>
+            {!collapsed && (
+              <span className="bk-user-card__text">
+                <span className="bk-user-card__name">
+                  {user?.firstName} {user?.lastName}
+                </span>
+                <span className="bk-user-card__role">{metadata?.name}</span>
+              </span>
+            )}
+          </button>
         </Popover>
-        <span className="subtitle">
-          {user.firstName} {user.lastName}
-        </span>
-      </div>
-
-      <div className="sidebar__head-logo">
-        <Icon
-          icon={'mini-bigcapital'}
-          width={28}
-          height={28}
-          className="bigcapital--alt"
-        />
-      </div>
+        <button
+          type="button"
+          className="bk-user-card__logout"
+          onClick={handleLogout}
+          title={intl.get('logout', { fallback: 'Log out' })}
+        >
+          <BerkaosIcon name="logout" size={14} />
+          {!collapsed && <T id={'logout'} />}
+        </button>
     </div>
   );
 }

@@ -12,6 +12,10 @@ export enum ISidebarMenuItemType {
 export interface ISidebarMenuItemCommon {
   /** Berkaos: Blueprint icon name shown before the menu text. */
   icon?: string;
+  /** Berkaos: one-line description under the menu title. */
+  desc?: string;
+  /** Berkaos: stable id of a group (accordion state). */
+  groupKey?: string;
   ability?: ISidebarMenuItemPermission | ISidebarMenuItemPermission[];
   permission?: ISidebarMenuItemPermission;
   feature?: string;

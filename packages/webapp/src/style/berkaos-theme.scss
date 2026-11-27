@@ -59,45 +59,317 @@ html:root {
 
 body:not(.bp4-dark) {
   color: $bk-ink;
+}
 
-  // Sidebar separation line + icons (these colors are hardcoded upstream).
-  .sidebar {
-    border-right: 1px solid $bk-border;
+// ----------------------------------------------------------------------------
+// Sidebar (Super App layout). Markup: containers/Dashboard/Sidebar/*.
+// ----------------------------------------------------------------------------
+.sidebar {
+  background: $bk-card !important;
+  border-right: 1px solid $bk-border;
 
-    .bp4-menu-item {
-      border-radius: 8px !important;
-      margin: 1px 8px;
-      padding-left: 12px !important;
+  .sidebar__inner {
+    height: 100%;
+  }
+}
 
-      > .bp4-icon {
-        color: $bk-ink-soft !important;
-        margin-right: 12px !important;
-      }
-      > .bp4-icon-caret-right {
-        color: rgba(30, 39, 51, 0.25) !important;
-      }
-      &.bp4-active > .bp4-icon,
-      &:hover > .bp4-icon {
-        color: $bk-indigo !important;
-      }
-      &.bp4-active {
-        font-weight: 600;
-      }
-    }
+.bk-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 18px 14px;
+  gap: 4px;
+  font-family: 'Inter', sans-serif;
+  color: $bk-ink;
 
-    .bp4-submenu .bp4-collapse-body {
-      background-color: $bk-canvas !important;
-    }
+  &.is-collapsed {
+    padding: 18px 10px;
+  }
 
-    .bp4-button.menu-item__add-btn:not([class*='bp4-intent-']):not(.bp4-minimal):not(:disabled) {
-      .bp4-icon {
-        color: $bk-ink-soft;
-      }
-      &:hover {
-        background-color: $bk-indigo-soft;
-      }
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-left: 4px;
+
+    .is-collapsed & {
+      justify-content: center;
+      padding-left: 0;
     }
   }
+
+  &__logo {
+    height: 24px;
+    display: block;
+  }
+
+  &__collapse {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid $bk-border;
+    background: $bk-canvas;
+    color: $bk-ink-soft;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+
+    &:hover {
+      color: $bk-indigo;
+    }
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  .sidebar__version {
+    color: $bk-ink-soft;
+    font-size: 11px;
+    padding: 6px 4px 0;
+  }
+}
+
+.bk-nav {
+  display: flex;
+  flex-direction: column;
+
+  &.is-collapsed {
+    align-items: stretch;
+  }
+}
+
+.bk-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 2px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: $bk-ink;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+
+  &.is-collapsed {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  &:hover:not(:disabled) {
+    background: $bk-canvas;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__tile {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    background: $bk-canvas;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  &__desc {
+    font-size: 11px;
+    color: $bk-ink-soft;
+    line-height: 1.3;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &.is-active {
+    background: $bk-indigo-soft;
+    color: $bk-indigo;
+
+    .bk-nav-item__tile {
+      background: $bk-card;
+    }
+    .bk-nav-item__desc {
+      color: $bk-indigo;
+    }
+  }
+}
+
+.bk-nav-group {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid $bk-border;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bk-ink-soft;
+    width: 100%;
+
+    &:hover {
+      background: $bk-canvas;
+    }
+    &.is-open {
+      color: $bk-indigo;
+    }
+  }
+
+  &__chevron {
+    transform: rotate(-90deg);
+    transition: transform 0.15s ease;
+
+    .is-open & {
+      transform: rotate(0deg);
+    }
+  }
+}
+
+.bk-user-card {
+  border-top: 1px solid $bk-border;
+  padding-top: 12px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &.is-collapsed {
+    flex-direction: column;
+  }
+
+  &__popover,
+  &__target {
+    flex: 1;
+    min-width: 0;
+    display: block !important;
+  }
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    font: inherit;
+
+    .is-collapsed & {
+      justify-content: center;
+    }
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: $bk-indigo-soft;
+    color: $bk-indigo;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 13px;
+    font-weight: 700;
+    color: $bk-ink;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__role {
+    font-size: 11px;
+    color: $bk-ink-soft;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid $bk-border;
+    background: $bk-card;
+    color: #e2445c;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    .is-collapsed & {
+      width: 100%;
+      padding: 8px 0;
+    }
+  }
+}
+
+// Collapsed (icon-only) sidebar: 74px like the Super App, no hover-expand.
+.sidebar--mini-sidebar {
+  width: 74px !important; // Sidebar.scss loads later (component chunk)
+
+  .sidebar__scroll-wrapper,
+  .sidebar__scroll-wrapper:hover {
+    min-width: 74px !important;
+  }
+}
+.sidebar--mini-sidebar + .dashboard-content {
+  margin-left: 74px !important;
+  width: calc(100% - 74px) !important;
+}
+.has-mini-sidebar .form__floating-footer {
+  left: 74px !important;
 }
 
 // Headings use Sora, like the Super App.

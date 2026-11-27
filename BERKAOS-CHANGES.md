@@ -3,7 +3,7 @@
 Fork: `awfasehat/bigcapital`, branch `berkaos-theme`, based on upstream tag **v0.25.48**.
 Project plan: `awfasehat/finance-berkaos` → `BIGCAPITAL-BERKAOS.md`. Design tokens: `BERKAOS-DESIGN-TOKENS.md` there.
 
-Rule: change as little as possible, only theme/branding. No changes to app logic, API or database.
+Rule (revised 27 Nov 2026 by the owner): UI components may be changed so the app looks like the Berkaos Super App. **No changes to app logic, API or database.** Every changed file is listed below and must be checked by hand on each upstream merge.
 Copyright and license notices from upstream (AGPL-3.0) are kept, including the "Bigcapital" copyright line on the auth pages.
 
 ## Files changed
@@ -17,13 +17,18 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/public/berkaos/*` | **New.** Logo SVG + favicons (copied from the Super App) | Branding assets |
 | `packages/webapp/src/components/Icons/BerkaosLogo.tsx` | **New.** `<img>` logo component (the logo has 2 colors, so it cannot be an Icon path) | Logo |
 | `packages/webapp/src/containers/Authentication/Authentication.tsx`, `AuthContainer.tsx`, `src/components/Dashboard/BigcapitalLoading.tsx`, `DashboardErrorBoundary.tsx` | Bigcapital logo → `BerkaosLogo` (light mode) | Logo |
-| `packages/webapp/src/containers/Dashboard/Sidebar/interfaces.ts`, `src/constants/sidebarMenu.tsx`, `src/containers/Dashboard/Sidebar/SidebarMenu.tsx` | Optional `icon` field on sidebar items, passed to `MenuItem` (which already supports icons). Icons added to the main menu items. | Owner asked for icons in the menu |
+| `packages/webapp/src/containers/Dashboard/Sidebar/Sidebar.tsx` | **Rewritten layout** (Super App): logo + collapse button on top, menu, user card at the bottom. Connected to `withDashboard`/`withDashboardActions` for the collapse state | Super App look |
+| `packages/webapp/src/containers/Dashboard/Sidebar/SidebarMenu.tsx` | **Rewritten renderer**: icon tile + title + description, one accordion group open at a time, icon-only when collapsed, active state from the current route. Menu data/permissions/click actions still come from upstream `useMainSidebarMenu` | Super App look |
+| `packages/webapp/src/containers/Dashboard/Sidebar/SidebarHead.tsx` | Same organization popover, but rendered as the bottom user card (avatar, name, organization) + "Log out" button; popover forced dark (`popoverClassName="bp4-dark"`) because its upstream styles assume a dark background | Super App look |
+| `packages/webapp/src/containers/Dashboard/Sidebar/BerkaosIcons.tsx` | **New.** Outline SVG icons (Super App style) | Super App look |
+| `packages/webapp/src/containers/Dashboard/Sidebar/interfaces.ts`, `src/constants/sidebarMenu.tsx` | Optional `icon`, `desc`, `groupKey` fields on menu items; values added to the main items/groups | Icons + descriptions + accordion |
+| `packages/webapp/src/components/Dashboard/DashboardSplitePane.tsx` | Sidebar 260px default (240-320), 74px when collapsed, new localStorage key `berkaos-dashboard-size` | Room for descriptions, Super App collapsed width |
 | `packages/webapp/index.html` (body), `public/preload-theme.js` | Removed the hardcoded `bp4-dark` body class; light mode by default, dark only if `localStorage.theme === 'dark'` | Upstream v0.25.48 always started in dark mode, which hid the Berkaos (light) theme |
 | `packages/webapp/src/constants/app.tsx` | `app_name` → "Berkaos Finance" | Browser tab title suffix |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
-- Dark mode (Berkaos theme applies to light mode only).
+- Dark mode (Berkaos theme applies to light mode only; the new sidebar is always light).
 - Setup wizard left panel logo (`SetupLeftSection.tsx`): it uses the white logo on a colored panel. Revisit after seeing it.
 - Invoice PDF template: check first whether branding can be set inside the app.
 - Server: untouched. The official `bigcapitalhq/server:<version>` image is used.

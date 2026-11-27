@@ -1,31 +1,72 @@
+import * as FF from 'fp-ts/function';
 import React from 'react';
 import { SidebarOverlayBinded } from '../SidebarOverlay';
+import { BerkaosIcon } from './BerkaosIcons';
 import { useMainSidebarMenu } from './hooks';
 import { SidebarContainer } from './SidebarContainer';
 import { SidebarHead } from './SidebarHead';
 import { SidebarMenu } from './SidebarMenu';
+import { withDashboard } from '@/containers/Dashboard/withDashboard';
+import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 
 import '@/style/containers/Dashboard/Sidebar.scss';
 
+interface SidebarProps {
+  sidebarExpended: boolean;
+  toggleSidebarExpand: (toggle?: boolean) => void;
+}
+
 /**
  * Dashboard sidebar.
+ * Berkaos: Super App layout -> logo + collapse button, menu, user card at the bottom.
  * @returns {JSX.Element}
  */
-export function Sidebar() {
+function SidebarJSX({ sidebarExpended, toggleSidebarExpand }: SidebarProps) {
   const menu = useMainSidebarMenu();
+  const collapsed = !sidebarExpended;
 
   return (
     <SidebarContainer>
-      <SidebarHead />
+      <div className={`bk-sidebar${collapsed ? ' is-collapsed' : ''}`}>
+        <div className="bk-sidebar__top">
+          {!collapsed && (
+            <img
+              className="bk-sidebar__logo"
+              src="/berkaos/logo-berkaos.svg"
+              alt="berkaos.com"
+            />
+          )}
+          <button
+            type="button"
+            className="bk-sidebar__collapse"
+            onClick={() => toggleSidebarExpand()}
+            title={collapsed ? 'Expand menu' : 'Collapse menu'}
+          >
+            <BerkaosIcon
+              name="collapse"
+              size={15}
+              style={collapsed ? { transform: 'scaleX(-1)' } : undefined}
+            />
+          </button>
+        </div>
 
-      <div className="sidebar__menu">
-        <SidebarMenu menu={menu} />
+        <SidebarMenu menu={menu} collapsed={collapsed} />
+
+        <div className="bk-sidebar__spacer" />
+
+        <SidebarHead collapsed={collapsed} />
+        <SidebarFooterVersion />
       </div>
       <SidebarOverlayBinded />
-      <SidebarFooterVersion />
     </SidebarContainer>
   );
 }
+
+export const Sidebar = FF.pipe(
+  SidebarJSX,
+  withDashboardActions,
+  withDashboard(({ sidebarExpended }) => ({ sidebarExpended })),
+) as unknown as React.ComponentType;
 
 /**
  * Sidebar footer version.

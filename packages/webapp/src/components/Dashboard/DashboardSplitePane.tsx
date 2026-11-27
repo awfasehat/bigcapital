@@ -28,14 +28,17 @@ function DashboardSplitPane({
   sidebarExpended,
   children,
 }: DashboardSplitPaneProps) {
-  const initialSize = 220;
+  // Berkaos: wider sidebar (menu descriptions) and 74px icon-only mode, like the Super App.
+  const initialSize = 260;
+  const collapsedSize = 74;
+  const storageKey = 'berkaos-dashboard-size';
 
   const [defaultSize, setDefaultSize] = useState(
-    parseInt(localStorage.getItem('dashboard-size') || '', 10) || initialSize,
+    parseInt(localStorage.getItem(storageKey) || '', 10) || initialSize,
   );
   const debounceSaveSize = useRef(
     debounce((size: number) => {
-      localStorage.setItem('dashboard-size', String(size));
+      localStorage.setItem(storageKey, String(size));
     }, 500),
   );
   const handleChange = (size: number) => {
@@ -46,10 +49,10 @@ function DashboardSplitPane({
     <SplitPaneComponent
       allowResize={sidebarExpended}
       split="vertical"
-      minSize={180}
-      maxSize={300}
-      defaultSize={sidebarExpended ? defaultSize : 50}
-      size={sidebarExpended ? defaultSize : 50}
+      minSize={240}
+      maxSize={320}
+      defaultSize={sidebarExpended ? defaultSize : collapsedSize}
+      size={sidebarExpended ? defaultSize : collapsedSize}
       onChange={handleChange}
       className="primary"
     >
