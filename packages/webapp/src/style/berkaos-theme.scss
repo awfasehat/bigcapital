@@ -336,6 +336,18 @@ body:not(.bp4-dark) {
   }
 }
 
+// No browser focus ring on mouse click; keep a soft ring for keyboard users.
+.bk-nav-item,
+.bk-sidebar__collapse,
+.bk-user-card__main,
+.bk-user-card__logout {
+  outline: none !important;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgba($bk-indigo, 0.35);
+  }
+}
+
 // Collapsed (icon-only) sidebar: 74px like the Super App, no hover-expand.
 .sidebar--mini-sidebar {
   width: 74px !important; // Sidebar.scss loads later (component chunk)
