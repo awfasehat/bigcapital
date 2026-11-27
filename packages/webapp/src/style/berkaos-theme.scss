@@ -297,6 +297,12 @@ body:not(.bp4-dark) {
   background: $bk-card !important;
   border-bottom: 1px solid $bk-border !important;
 
+  // The removed hamburger used to give the title its left spacing.
+  // 30px lines the title up with the page content below.
+  .dashboard__topbar-left {
+    padding-left: 30px !important;
+  }
+
   .dashboard__title h1 {
     font-family: 'Sora', 'Inter', sans-serif;
     font-size: 21px !important;
