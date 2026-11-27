@@ -14,6 +14,7 @@ import { useSplashLoading } from '@/hooks/state';
 const SUPPORTED_LOCALES = [
   { name: 'English', value: 'en' },
   { name: 'العربية', value: 'ar' },
+  { name: 'Bahasa Indonesia', value: 'id' }, // Berkaos
 ];
 
 /**
@@ -35,9 +36,13 @@ function getCurrentLocal() {
  * Loads the localization data of the given locale.
  */
 async function loadLocales(currentLocale) {
-  return await import(`../lang/${currentLocale}/index.json`).then(
+  const messages = await import(`../lang/${currentLocale}/index.json`).then(
     (module) => module.default,
   );
+  // Berkaos: untranslated keys fall back to English instead of showing empty.
+  if (currentLocale === 'en') return messages;
+  const english = await import('../lang/en/index.json').then((m) => m.default);
+  return { ...english, ...messages };
 }
 
 /**
@@ -56,6 +61,10 @@ async function loadMomentLocale(currentLocale) {
   if (currentLocale === 'ar') {
     // Use the ES module locale so Vite loads it into the app's Moment instance.
     await import('moment/dist/locale/ar-ly');
+  }
+  if (currentLocale === 'id') {
+    // Berkaos: Indonesian month/day names.
+    await import('moment/dist/locale/id');
   }
 }
 
