@@ -1,8 +1,5 @@
-const theme =
-  localStorage.getItem('theme') ||
-  (window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light');
+// Berkaos: light (Berkaos theme) by default; dark only when chosen explicitly.
+const theme = localStorage.getItem('theme') || 'light';
 
 if (theme === 'dark') {
   document.documentElement.classList.add('bp4-dark');

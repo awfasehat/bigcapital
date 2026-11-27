@@ -18,6 +18,8 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/src/components/Icons/BerkaosLogo.tsx` | **New.** `<img>` logo component (the logo has 2 colors, so it cannot be an Icon path) | Logo |
 | `packages/webapp/src/containers/Authentication/Authentication.tsx`, `AuthContainer.tsx`, `src/components/Dashboard/BigcapitalLoading.tsx`, `DashboardErrorBoundary.tsx` | Bigcapital logo → `BerkaosLogo` (light mode) | Logo |
 | `packages/webapp/src/containers/Dashboard/Sidebar/interfaces.ts`, `src/constants/sidebarMenu.tsx`, `src/containers/Dashboard/Sidebar/SidebarMenu.tsx` | Optional `icon` field on sidebar items, passed to `MenuItem` (which already supports icons). Icons added to the main menu items. | Owner asked for icons in the menu |
+| `packages/webapp/index.html` (body), `public/preload-theme.js` | Removed the hardcoded `bp4-dark` body class; light mode by default, dark only if `localStorage.theme === 'dark'` | Upstream v0.25.48 always started in dark mode, which hid the Berkaos (light) theme |
+| `packages/webapp/src/constants/app.tsx` | `app_name` → "Berkaos Finance" | Browser tab title suffix |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
