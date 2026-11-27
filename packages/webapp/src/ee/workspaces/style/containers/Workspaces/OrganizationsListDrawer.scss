@@ -1,16 +1,17 @@
 @import '@/style/_base.scss';
 
-$organizations-drawer-border: rgba(255, 255, 255, 0.08);
+// Berkaos: light colors (upstream assumed a dark drawer).
+$organizations-drawer-border: #e1e8f5;
 
 .organizations-list-table.bigcapital-datatable {
   --color-datatable-head-background: transparent;
-  --color-datatable-head-text: rgba(255, 255, 255, 0.45);
+  --color-datatable-head-text: #69758a;
   --color-datatable-head-border: #{$organizations-drawer-border};
   --color-datatable-cell-border: #{$organizations-drawer-border};
-  --color-datatable-cell-hover-background: rgba(255, 255, 255, 0.04);
-  --color-datatable-no-results-text: rgba(255, 255, 255, 0.5);
-  --color-datatable-caret: rgba(255, 255, 255, 0.35);
-  --color-datatable-caret-hover: rgba(255, 255, 255, 0.55);
+  --color-datatable-cell-hover-background: #f6f9fe;
+  --color-datatable-no-results-text: #69758a;
+  --color-datatable-caret: #69758a;
+  --color-datatable-caret-hover: #1e2733;
 
   .table .thead .th {
     font-size: 13px;
@@ -29,15 +30,15 @@ $organizations-drawer-border: rgba(255, 255, 255, 0.08);
   .table .tbody .tr .td {
     padding-top: 12px;
     padding-bottom: 12px;
-    color: rgba(255, 255, 255, 0.78);
+    color: #1e2733;
   }
 
   .sort-icon--desc {
-    border-bottom-color: rgba(255, 255, 255, 0.45) !important;
+    border-bottom-color: #69758a !important;
   }
 
   .sort-icon--asc {
-    border-top-color: rgba(255, 255, 255, 0.45) !important;
+    border-top-color: #69758a !important;
   }
 
   .th.align-right,
@@ -64,7 +65,7 @@ $organizations-drawer-border: rgba(255, 255, 255, 0.08);
     display: block;
     font-size: 11px;
     font-weight: 500;
-    color: rgba(17, 131, 218, 0.95);
+    color: #5b8def;
     letter-spacing: 0.02em;
   }
 
@@ -76,7 +77,7 @@ $organizations-drawer-border: rgba(255, 255, 255, 0.08);
   }
 
   .organizations-list-table__numeric-amount {
-    color: rgba(255, 255, 255, 0.78);
+    color: #1e2733;
     font-variant-numeric: tabular-nums;
   }
 

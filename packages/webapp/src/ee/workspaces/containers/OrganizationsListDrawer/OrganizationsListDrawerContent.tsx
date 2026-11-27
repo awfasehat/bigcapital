@@ -29,35 +29,36 @@ const organizationsDrawerSearchFormGroupCss = css`
 
 const organizationsDrawerInputSearchCss = css`
   width: 100%;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fff; /* Berkaos */
+  border: 1px solid #e1e8f5;
   border-radius: 6px;
-  color: #fff;
+  color: #1e2733;
   box-shadow: none;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.35);
+    color: #69758a;
   }
 
   .bp4-icon {
-    color: rgba(255, 255, 255, 0.35);
+    color: #69758a;
   }
 
   &:focus,
   &.bp4-active {
-    border-color: rgba(17, 131, 218, 0.55);
-    box-shadow: 0 0 0 1px rgba(17, 131, 218, 0.35);
+    border-color: rgba(91, 141, 239, 0.7);
+    box-shadow: 0 0 0 1px rgba(91, 141, 239, 0.35);
   }
 `;
 
 const organizationsDrawerCreateBtnCss = css`
   flex-shrink: 0 !important;
-  color: rgba(255, 255, 255, 0.7) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #5b8def !important;
+  border-color: #e1e8f5 !important;
+  background: #fff !important;
 
   &:hover {
-    color: #fff !important;
-    background: rgba(255, 255, 255, 0.06) !important;
+    color: #5b8def !important;
+    background: #e4edfc !important;
   }
 `;
 
@@ -140,8 +141,9 @@ function OrganizationsListDrawerContentRoot({
             <x.h2
               m={0}
               fontSize="20px"
-              fontWeight={400}
-              color="#fff"
+              fontWeight={700}
+              color="#1e2733"
+              fontFamily="'Sora', 'Inter', sans-serif"
               letterSpacing="-0.02em"
             >
               {intl.get('workspaces.organizations_list_count_title', {

@@ -45,9 +45,9 @@ export function OrganizationsListWorkspaceCell({
           h="28px"
           minWidth="28px"
           minHeight="28px"
-          backgroundColor="#5c7c99"
+          backgroundColor="#e4edfc"
           borderRadius="10px"
-          color="#ffffff"
+          color="#5b8def"
           display="flex"
           alignItems="center"
           justifyContent="center"
@@ -81,7 +81,7 @@ export function OrganizationsListWorkspaceCell({
           <x.span
             fontWeight={500}
             fontSize="14px"
-            color="rgba(255, 255, 255, 0.88)"
+            color="#1e2733"
             overflow="hidden"
             textOverflow="ellipsis"
             whiteSpace="nowrap"

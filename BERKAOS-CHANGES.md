@@ -26,6 +26,7 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/src/constants/app.tsx` | `app_name` → "Berkaos Finance" | Browser tab title suffix |
 | `packages/webapp/src/components/Dashboard/TopbarUser.tsx` | Added "View all workspaces" and "Create workspace" (moved from the old sidebar head menu), so the top-right avatar holds every account/workspace action | Owner: one account menu, top right |
 | `packages/webapp/src/components/Dashboard/DashboardTopbar/DashboardTopbar.tsx` | Removed the sidebar hamburger toggle (the sidebar has its own collapse button); avatar kept; "Quick new" wrapped in `.bk-quick-new` for the pink style | Super App page header |
+| `packages/webapp/src/ee/workspaces/containers/OrganizationsListDrawer/OrganizationsListDrawerHeader.tsx`, `OrganizationsListDrawerContent.tsx`, `OrganizationsListWorkspaceCell.tsx`, `CreateWorkspaceDrawer/CreateWorkspaceForm.tsx`, `src/ee/workspaces/style/containers/Workspaces/OrganizationsListDrawer.scss` | Hardcoded white (dark-only) colors → Berkaos light colors | Upstream drew these drawers for dark mode only; text was invisible in light mode |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)

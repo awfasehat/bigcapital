@@ -229,7 +229,7 @@ export default function CreateWorkspaceForm({
           </x.div>
 
           <x.div
-            borderTop={'1px solid rgba(255, 255, 255, 0.1)'}
+            borderTop={'1px solid #e1e8f5'}
             pt={'12px'}
             pb={'12px'}
           >

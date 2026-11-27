@@ -91,7 +91,7 @@ body:not(.bp4-dark) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: clamp(10px, 2vh, 22px);
     padding-left: 4px;
 
     .is-collapsed & {
@@ -148,7 +148,8 @@ body:not(.bp4-dark) {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 5px 8px;
+  // Berkaos: spacing grows with the screen height so the menu fills the sidebar.
+  padding: clamp(5px, 1.45vh, 12px) 8px;
   margin-bottom: 1px;
   border: none;
   border-radius: 10px;
@@ -174,8 +175,8 @@ body:not(.bp4-dark) {
   }
 
   &__tile {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 9px;
     flex-shrink: 0;
     background: $bk-canvas;
@@ -222,15 +223,15 @@ body:not(.bp4-dark) {
 .bk-nav-group {
   display: flex;
   flex-direction: column;
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: clamp(6px, 1.2vh, 12px);
+  padding-top: clamp(6px, 1.2vh, 12px);
   border-top: 1px solid $bk-border;
 
   &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 5px 8px;
+    padding: clamp(4px, 0.9vh, 9px) 8px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -292,11 +293,9 @@ body:not(.bp4-dark) {
 // Page header (was the Bigcapital topbar): Super App style title + buttons.
 // ----------------------------------------------------------------------------
 .dashboard__topbar {
-  background: $bk-canvas !important;
-  border-bottom: none !important;
-  min-height: 72px !important;
-  padding: 16px 24px 8px 28px !important;
-  align-items: center;
+  // Owner's choice: the original compact white bar, with Berkaos colors.
+  background: $bk-card !important;
+  border-bottom: 1px solid $bk-border !important;
 
   .dashboard__title h1 {
     font-family: 'Sora', 'Inter', sans-serif;
@@ -318,27 +317,16 @@ body:not(.bp4-dark) {
   }
 
   .dashboard__topbar-navbar {
-    .bp4-navbar-group {
-      gap: 8px;
-    }
-
     .bp4-button {
-      padding: 8px 12px !important;
-      min-height: 36px;
-      border-radius: 9px !important;
-      border: 1px solid $bk-border !important;
-      background: $bk-card !important;
       color: $bk-indigo !important;
       font-weight: 600 !important;
-      font-size: 13px !important;
-      box-shadow: none !important;
+      border-radius: 9px !important;
 
       .bp4-icon,
       svg {
         color: $bk-indigo !important;
         fill: currentColor;
       }
-
       &:hover {
         background: $bk-indigo-soft !important;
       }
@@ -347,8 +335,8 @@ body:not(.bp4-dark) {
     // "Quick new" is the main action: pink, like "+ Tambah leads".
     .bk-quick-new .bp4-button {
       background: $bk-pink !important;
-      border-color: $bk-pink !important;
       color: #fff !important;
+      margin: 0 4px;
 
       .bp4-icon,
       svg {
