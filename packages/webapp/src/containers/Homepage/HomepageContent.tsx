@@ -1,17 +1,12 @@
 import React from 'react';
-import { AccountsPayableSection } from './AccountsPayableSection';
-import { AccountsReceivableSection } from './AccountsReceivableSection';
-import { FinancialAccountingSection } from './FinancialAccountingSection';
-import { ProductsServicesSection } from './ProductsServicesSection';
+import { BerkaosDashboard } from './BerkaosDashboard';
 import '@/style/pages/HomePage/HomePage.scss';
 
+/**
+ * Berkaos: the homepage shows the statistics dashboard instead of the
+ * upstream link sections (AccountsReceivable/Payable/FinancialAccounting/
+ * ProductsServices sections are kept in the repo, just not rendered).
+ */
 export function HomepageContent() {
-  return (
-    <div className="financial-reports">
-      <AccountsReceivableSection />
-      <AccountsPayableSection />
-      <FinancialAccountingSection />
-      <ProductsServicesSection />
-    </div>
-  );
+  return <BerkaosDashboard />;
 }

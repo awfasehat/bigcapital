@@ -62,7 +62,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.homepage'} />,
     icon: 'home',
-    desc: 'Overview & quick links',
+    desc: 'Key numbers at a glance',
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/',
