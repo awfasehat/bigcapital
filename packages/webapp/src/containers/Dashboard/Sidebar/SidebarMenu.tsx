@@ -1,5 +1,5 @@
 // Berkaos: sidebar menu rewritten in the Super App style
-// (icon tile + title + description, one accordion group open at a time,
+// (icon tile + title + description, groups always open,
 // icon-only when the sidebar is collapsed). Menu data, permissions and click
 // actions still come from the upstream hooks (useMainSidebarMenu).
 import React from 'react';
@@ -10,8 +10,6 @@ import type { ISidebarMenuItem } from '@/containers/Dashboard/Sidebar/interfaces
 import { ISidebarMenuItemType } from '@/containers/Dashboard/Sidebar/interfaces';
 import { SidebarMenu as SidebarMenuConfig } from '@/constants/sidebarMenu';
 import type { SidebarMenuItem as SidebarMenuConfigItem } from '@/constants/sidebarMenu';
-
-const GROUP_STORAGE_KEY = 'berkaos-sidebar-open-group';
 
 const CLICKABLE_TYPES = [
   ISidebarMenuItemType.Link,
@@ -129,27 +127,6 @@ export function SidebarMenu({ menu, collapsed = false }: SidebarMenuProps) {
   const groups = sections.filter((s) => s.key !== '__top');
   const top = sections.find((s) => s.key === '__top');
 
-  const [openGroup, setOpenGroup] = React.useState<string | null>(() => {
-    try {
-      const saved = localStorage.getItem(GROUP_STORAGE_KEY);
-      if (saved !== null) return saved || null;
-    } catch (e) {
-      /* localStorage unavailable */
-    }
-    return groups[0]?.key || null;
-  });
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem(GROUP_STORAGE_KEY, openGroup || '');
-    } catch (e) {
-      /* ignore */
-    }
-  }, [openGroup]);
-
-  const toggleGroup = (key: string) =>
-    setOpenGroup((prev) => (prev === key ? null : key));
-
   if (collapsed) {
     return (
       <div className="bk-nav is-collapsed">
@@ -165,34 +142,19 @@ export function SidebarMenu({ menu, collapsed = false }: SidebarMenuProps) {
       {top?.items.map((item, index) => (
         <BerkaosSidebarItem key={`top-${index}`} item={item} collapsed={false} />
       ))}
-      {groups.map((group) => {
-        const isOpen = openGroup === group.key;
-        return (
-          <div className="bk-nav-group" key={group.key}>
-            <button
-              type="button"
-              className={`bk-nav-group__header${isOpen ? ' is-open' : ''}`}
-              onClick={() => toggleGroup(group.key)}
-            >
-              <span>{group.label}</span>
-              <BerkaosIcon
-                name="chevron"
-                size={12}
-                strokeWidth={2.5}
-                className="bk-nav-group__chevron"
-              />
-            </button>
-            {isOpen &&
-              group.items.map((item, index) => (
-                <BerkaosSidebarItem
-                  key={`${group.key}-${index}`}
-                  item={item}
-                  collapsed={false}
-                />
-              ))}
-          </div>
-        );
-      })}
+      {groups.map((group) => (
+        // Berkaos: groups always open (owner's choice), header is a plain label.
+        <div className="bk-nav-group" key={group.key}>
+          <div className="bk-nav-group__header">{group.label}</div>
+          {group.items.map((item, index) => (
+            <BerkaosSidebarItem
+              key={`${group.key}-${index}`}
+              item={item}
+              collapsed={false}
+            />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
