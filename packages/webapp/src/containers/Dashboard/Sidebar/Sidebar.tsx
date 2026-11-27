@@ -1,5 +1,6 @@
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { SidebarOverlayBinded } from '../SidebarOverlay';
 import { BerkaosIcon } from './BerkaosIcons';
 import { useMainSidebarMenu } from './hooks';
@@ -40,7 +41,7 @@ function SidebarJSX({ sidebarExpended, toggleSidebarExpand }: SidebarProps) {
             type="button"
             className="bk-sidebar__collapse"
             onClick={() => toggleSidebarExpand()}
-            title={collapsed ? 'Expand menu' : 'Collapse menu'}
+            title={intl.get(collapsed ? 'berkaos.sidebar.expand' : 'berkaos.sidebar.collapse')}
           >
             <BerkaosIcon
               name="collapse"

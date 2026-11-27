@@ -8,6 +8,7 @@ import {
 } from '@bigcapital/sdk-ts';
 import moment from 'moment';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { Link, useHistory } from 'react-router-dom';
 import { useApiFetcher } from '@/hooks/useRequest';
 import { useCashflowAccounts } from '@/hooks/query/cashflow-accounts';
@@ -124,12 +125,12 @@ function IncomeExpenseChart({
     <div className="bk-card bk-chart">
       <div className="bk-card__head">
         <div>
-          <div className="bk-card__title">Income vs expenses</div>
-          <div className="bk-card__subtitle">Last {MONTHS} months</div>
+          <div className="bk-card__title">{intl.get('berkaos.dashboard.income_vs_expenses')}</div>
+          <div className="bk-card__subtitle">{intl.get('berkaos.dashboard.last_months', { count: MONTHS })}</div>
         </div>
         <div className="bk-legend">
-          <span className="bk-legend__dot is-income" /> Income
-          <span className="bk-legend__dot is-expense" /> Expenses
+          <span className="bk-legend__dot is-income" /> {intl.get('berkaos.dashboard.income')}
+          <span className="bk-legend__dot is-expense" /> {intl.get('berkaos.dashboard.expenses')}
         </div>
       </div>
       <div className="bk-chart__bars">
@@ -139,7 +140,7 @@ function IncomeExpenseChart({
               <div
                 className="bk-chart__bar is-income"
                 style={{ height: loading ? '8%' : `${(income[i] / max) * 100}%` }}
-                title={`Income ${label}: ${compact(income[i])}`}
+                title={`${intl.get('berkaos.dashboard.income')} ${label}: ${compact(income[i])}`}
               >
                 {!loading && income[i] > 0 && (
                   <span className="bk-chart__val">{compact(income[i])}</span>
@@ -148,7 +149,7 @@ function IncomeExpenseChart({
               <div
                 className="bk-chart__bar is-expense"
                 style={{ height: loading ? '8%' : `${(expense[i] / max) * 100}%` }}
-                title={`Expenses ${label}: ${compact(expense[i])}`}
+                title={`${intl.get('berkaos.dashboard.expenses')} ${label}: ${compact(expense[i])}`}
               >
                 {!loading && expense[i] > 0 && (
                   <span className="bk-chart__val">{compact(expense[i])}</span>
@@ -176,17 +177,17 @@ function OverdueInvoices() {
     <div className="bk-card bk-list">
       <div className="bk-card__head">
         <div>
-          <div className="bk-card__title">Overdue invoices</div>
-          <div className="bk-card__subtitle">Customers who are late to pay</div>
+          <div className="bk-card__title">{intl.get('berkaos.dashboard.overdue_invoices')}</div>
+          <div className="bk-card__subtitle">{intl.get('berkaos.dashboard.overdue_invoices_sub')}</div>
         </div>
         <Link to="/invoices" className="bk-link">
-          See all →
+          {intl.get('berkaos.dashboard.see_all')}
         </Link>
       </div>
       {isLoading ? (
-        <div className="bk-list__empty">Loading…</div>
+        <div className="bk-list__empty">{intl.get('berkaos.dashboard.loading')}</div>
       ) : invoices.length === 0 ? (
-        <div className="bk-list__empty">No overdue invoices 🎉</div>
+        <div className="bk-list__empty">{intl.get('berkaos.dashboard.no_overdue')}</div>
       ) : (
         invoices.map((inv) => (
           <button
@@ -200,7 +201,8 @@ function OverdueInvoices() {
                 {inv.customer?.displayName || inv.customerName || '—'}
               </span>
               <span className="bk-list__meta">
-                {inv.invoiceNo} · due {moment(inv.dueDate).format('DD MMM YYYY')}
+                {inv.invoiceNo} ·{' '}
+                {intl.get('berkaos.dashboard.due_on', { date: moment(inv.dueDate).format('DD MMM YYYY') })}
               </span>
             </span>
             <span className="bk-list__right">
@@ -208,7 +210,9 @@ function OverdueInvoices() {
                 {formattedAmount(inv.dueAmount, inv.currencyCode)}
               </span>
               {inv.overdueDays != null && (
-                <span className="bk-pill tone-red">{inv.overdueDays} days late</span>
+                <span className="bk-pill tone-red">
+                  {intl.get('berkaos.dashboard.days_late', { days: inv.overdueDays })}
+                </span>
               )}
             </span>
           </button>
@@ -252,35 +256,53 @@ export function BerkaosDashboard() {
     <div className="bk-dashboard">
       <div className="bk-stats">
         <StatCard
-          label="Receivables"
+          label={intl.get('berkaos.dashboard.receivables')}
           tone="indigo"
           loading={ar.isLoading}
           value={dash(ar, arData?.total?.formattedAmount ?? fmt(0))}
-          sub={dash(ar, arOverdue > 0 ? <span className="tone-red">{fmt(arOverdue)} overdue</span> : 'Nothing overdue')}
+          sub={dash(
+            ar,
+            arOverdue > 0 ? (
+              <span className="tone-red">
+                {intl.get('berkaos.dashboard.overdue_amount', { amount: fmt(arOverdue) })}
+              </span>
+            ) : (
+              intl.get('berkaos.dashboard.nothing_overdue')
+            ),
+          )}
           to="/financial-reports/receivable-aging-summary"
         />
         <StatCard
-          label="Payables"
+          label={intl.get('berkaos.dashboard.payables')}
           tone="gold"
           loading={ap.isLoading}
           value={dash(ap, apData?.total?.formattedAmount ?? fmt(0))}
-          sub={dash(ap, apOverdue > 0 ? <span className="tone-red">{fmt(apOverdue)} overdue</span> : 'Nothing overdue')}
+          sub={dash(
+            ap,
+            apOverdue > 0 ? (
+              <span className="tone-red">
+                {intl.get('berkaos.dashboard.overdue_amount', { amount: fmt(apOverdue) })}
+              </span>
+            ) : (
+              intl.get('berkaos.dashboard.nothing_overdue')
+            ),
+          )}
           to="/financial-reports/payable-aging-summary"
         />
         <StatCard
-          label="Cash & bank"
+          label={intl.get('berkaos.dashboard.cash_bank')}
           tone="ink"
           loading={cash.isLoading}
           value={dash(cash, fmt(cashTotal))}
-          sub={`${accounts.length} account${accounts.length === 1 ? '' : 's'}`}
+          sub={intl.get('berkaos.dashboard.accounts_count', { count: accounts.length })}
           to="/cashflow-accounts"
         />
         <StatCard
-          label={`Net profit · ${moment().format('MMMM')}`}
+          label={intl.get('berkaos.dashboard.net_profit', { month: moment().format('MMMM') })}
           tone={netThisMonth < 0 ? 'red' : 'green'}
           loading={pl.isLoading}
           value={dash(pl, fmt(netThisMonth))}
-          sub={dash(pl, `Income ${fmt(incomeThisMonth)}`)}
+          sub={dash(pl, intl.get('berkaos.dashboard.income_amount', { amount: fmt(incomeThisMonth) }))}
           to="/financial-reports/profit-loss-sheet"
         />
       </div>

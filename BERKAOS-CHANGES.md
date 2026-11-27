@@ -29,13 +29,19 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/src/ee/workspaces/containers/OrganizationsListDrawer/OrganizationsListDrawerHeader.tsx`, `OrganizationsListDrawerContent.tsx`, `OrganizationsListWorkspaceCell.tsx`, `CreateWorkspaceDrawer/CreateWorkspaceForm.tsx`, `src/ee/workspaces/style/containers/Workspaces/OrganizationsListDrawer.scss` | Hardcoded white (dark-only) colors → Berkaos light colors | Upstream drew these drawers for dark mode only; text was invisible in light mode |
 | `packages/webapp/src/containers/Homepage/HomepageContent.tsx` | Renders `BerkaosDashboard` instead of the link sections (section files untouched) | Owner: homepage = statistics |
 | `packages/webapp/src/containers/Homepage/BerkaosDashboard.tsx`, `src/style/pages/HomePage/BerkaosDashboard.scss` | **New.** KPI cards (receivables, payables, cash & bank, net profit this month), income vs expenses bars (6 months), overdue invoices (no quick actions: the header has Quick new). Uses existing endpoints only: profit-loss JSON (monthly), receivable/payable aging JSON, banking accounts, invoices `viewSlug=overdue` | Owner: homepage = statistics |
+| `packages/webapp/src/lang/id/*` | **New.** Bahasa Indonesia (2.864/2.866 strings), Jurnal.id terms (Tagihan Penjualan, Tagihan Pembelian, Surat Penawaran Harga, Supplier, Daftar Akun, Kas & Bank, ...) | Owner: Indonesian UI |
+| `packages/webapp/scripts/berkaos-merge-id.py` | **New.** Merges translation chunks in English key order and checks `{placeholders}`/HTML tags | Keep translations valid after upstream merges |
+| `packages/webapp/src/components/AppIntlLoader.tsx` | `id` in supported locales; non-English locales are merged over English (missing keys fall back to English instead of blank); moment `id` locale | Indonesian + safe fallback |
+| `packages/webapp/src/constants/languagesOptions.tsx` | "Bahasa Indonesia" option (Preferences, setup, create workspace) | Indonesian |
+| `packages/webapp/src/lang/en/index.json` | Added `berkaos.*` keys (sidebar descriptions, dashboard labels) | Berkaos strings are translatable |
+| `packages/server/src/modules/Organization/Organization.constants.ts`, `Organization/constants.ts` | `ACCEPTED_LOCALES` + `'id'` | Server must accept the Indonesian organization language. **The server image is now built from the fork.** |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
 - Dark mode (Berkaos theme applies to light mode only; the new sidebar is always light).
 - Setup wizard left panel logo (`SetupLeftSection.tsx`): it uses the white logo on a colored panel. Revisit after seeing it.
 - Invoice PDF template: check first whether branding can be set inside the app.
-- Server: untouched. The official `bigcapitalhq/server:<version>` image is used.
+- Server: only `ACCEPTED_LOCALES` (+ `id`). Server-side Indonesian texts (reports, PDF, emails in `packages/server/src/i18n`) are not translated yet, they fall back to English. Use `ghcr.io/awfasehat/bigcapital-server:berkaos`.
 
 ## Updating to a new upstream version
 1. Back up the production database (all databases + garage volume).

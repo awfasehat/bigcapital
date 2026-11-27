@@ -38,7 +38,7 @@ export interface SidebarMenuItem {
   text: React.ReactNode;
   /** Berkaos: Blueprint icon name shown before the menu text. */
   icon?: string;
-  /** Berkaos: one-line description under the menu title. */
+  /** Berkaos: i18n key of the one-line description under the menu title. */
   desc?: string;
   /** Berkaos: stable id of a group (accordion state). */
   groupKey?: string;
@@ -62,7 +62,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.homepage'} />,
     icon: 'home',
-    desc: 'Key numbers at a glance',
+    desc: 'berkaos.sidebar.home_desc',
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/',
@@ -71,7 +71,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.ai_assistant'} />,
     icon: 'ai',
-    desc: 'Ask about your business data',
+    desc: 'berkaos.sidebar.ai_desc',
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/ai',
@@ -89,7 +89,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
       {
         text: <T id={'sidebar.items'} />,
         icon: 'items',
-        desc: 'Products, services & stock',
+        desc: 'berkaos.sidebar.items_desc',
         type: ISidebarMenuItemType.Overlay,
         overlayId: ISidebarMenuOverlayIds.Items,
         children: [
@@ -182,7 +182,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.sales'} />,
     icon: 'sales',
-    desc: 'Invoices, estimates & payments in',
+    desc: 'berkaos.sidebar.sales_desc',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Sales,
     children: [
@@ -297,7 +297,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.purchases'} />,
     icon: 'purchases',
-    desc: 'Bills & payments out',
+    desc: 'berkaos.sidebar.purchases_desc',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Purchases,
     children: [
@@ -371,7 +371,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.contacts'} />,
     icon: 'contacts',
-    desc: 'Customers & vendors',
+    desc: 'berkaos.sidebar.contacts_desc',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Contacts,
     children: [
@@ -436,7 +436,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
       {
         text: <T id={'sidebar.financial'} />,
         icon: 'accounting',
-        desc: 'Chart of accounts & journals',
+        desc: 'berkaos.sidebar.accounting_desc',
         type: ISidebarMenuItemType.Overlay,
         overlayId: ISidebarMenuOverlayIds.Financial,
         children: [
@@ -514,7 +514,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.banking'} />,
     icon: 'banking',
-    desc: 'Cash & bank accounts',
+    desc: 'berkaos.sidebar.banking_desc',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Cashflow,
     children: [
@@ -602,7 +602,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.expenses'} />,
     icon: 'expenses',
-    desc: 'Operational spending',
+    desc: 'berkaos.sidebar.expenses_desc',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Expenses,
     children: [
@@ -644,7 +644,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   {
     text: <T id={'sidebar.reports'} />,
     icon: 'reports',
-    desc: 'Profit & loss, balance sheet, cash flow',
+    desc: 'berkaos.sidebar.reports_desc',
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Reports,
     children: [
@@ -879,7 +879,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
       {
         text: <T id={'sidebar.preferences'} />,
         icon: 'settings',
-        desc: 'Company, users & taxes',
+        desc: 'berkaos.sidebar.settings_desc',
         href: '/preferences',
         type: ISidebarMenuItemType.Link,
         permission: {

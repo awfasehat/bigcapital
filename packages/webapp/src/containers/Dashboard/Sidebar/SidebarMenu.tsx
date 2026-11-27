@@ -3,6 +3,7 @@
 // icon-only when the sidebar is collapsed). Menu data, permissions and click
 // actions still come from the upstream hooks (useMainSidebarMenu).
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useLocation } from 'react-router-dom';
 import { BerkaosIcon } from './BerkaosIcons';
 import { useIsSidebarMenuItemActive } from './hooks';
@@ -67,7 +68,8 @@ interface ItemProps {
 
 function BerkaosSidebarItem({ item, collapsed }: ItemProps) {
   const isActive = useIsItemCurrent(item);
-  const desc = (item as any).desc as React.ReactNode | undefined;
+  const descKey = (item as any).desc as string | undefined;
+  const desc = descKey ? intl.get(descKey) || descKey : undefined;
 
   return (
     <button
