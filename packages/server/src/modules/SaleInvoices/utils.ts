@@ -27,7 +27,7 @@ export const mergePdfTemplateWithDefaultAttributes = (
 export const transformInvoiceToPdfTemplate = (
   invoice: SaleInvoiceResponseDto,
 ): Partial<InvoicePdfTemplateAttributes> & Record<string, any> => {
-  return {
+  const upstream = {
     dueDate: invoice.dueDateFormatted,
     dateIssue: invoice.invoiceDateFormatted,
     invoiceNumber: invoice.invoiceNo,
@@ -56,8 +56,10 @@ export const transformInvoiceToPdfTemplate = (
       ? `Diskon [${invoice.discountPercentageFormatted}]`
       : 'Diskon',
     customerAddress: contactAddressTextFormat(invoice.customer),
+  };
 
-    // Berkaos: Jurnal-style invoice (Indonesian number format, terbilang, customer box).
+  // Berkaos: Jurnal-style invoice (Indonesian number format, terbilang, customer box).
+  const berkaos = {
     ...berkaosCustomerFields(invoice.customer),
     total: formatIdr(invoice.total),
     subtotal: formatIdr(invoice.subtotal),
@@ -90,4 +92,5 @@ export const transformInvoiceToPdfTemplate = (
       amount: formatIdr((tax as any).taxRateAmount),
     })),
   };
+  return { ...upstream, ...berkaos };
 };
