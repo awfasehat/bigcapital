@@ -3,6 +3,7 @@
 // token), then accept it right away with the given name and password. No new account logic.
 import { HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { ServiceError } from '@/modules/Items/ServiceError';
+import { ClsService } from 'nestjs-cls';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
 import { TenantUser } from '@/modules/Tenancy/TenancyModels/models/TenantUser.model';
@@ -15,6 +16,7 @@ import { BerkaosAddUserDto } from './dtos/BerkaosAddUser.dto';
 export class BerkaosAddUserService {
   constructor(
     private readonly tenancyContext: TenancyContext,
+    private readonly cls: ClsService,
     private readonly inviteService: InviteTenantUserService,
     private readonly acceptInviteService: AcceptInviteUserService,
 
@@ -49,6 +51,9 @@ export class BerkaosAddUserService {
     await this.assertAuthorizedIsAdmin();
 
     const email = dto.email.trim().toLowerCase();
+
+    // No invite e-mail for directly added users (no SMTP; a failing mail job crashed the server).
+    this.cls.set('berkaosSkipInviteMail', true);
 
     // 1. Upstream invite: validates the email is unused, creates the users and the token.
     const { invitedUser } = await this.inviteService.sendInvite({

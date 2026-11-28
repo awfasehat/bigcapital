@@ -12,6 +12,7 @@ import {
   SendInviteUserMailQueue,
 } from '../Users.constants';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
+import { ClsService } from 'nestjs-cls';
 
 @Injectable()
 export default class InviteSendMainNotificationSubscribe {
@@ -19,6 +20,7 @@ export default class InviteSendMainNotificationSubscribe {
     @InjectQueue(SendInviteUserMailQueue)
     private readonly sendInviteMailQueue: Queue,
     private readonly tenancyContext: TenancyContext,
+    private readonly cls: ClsService,
   ) {}
 
   /**
@@ -31,6 +33,8 @@ export default class InviteSendMainNotificationSubscribe {
     user: _user,
     invitingUser,
   }: IUserInviteTenantSyncedEventPayload) {
+    // Berkaos: users added directly (BerkaosAddUserService) get no invite e-mail.
+    if (this.cls.get('berkaosSkipInviteMail')) return;
     const tenant = await this.tenancyContext.getTenant();
     const authedUser = await this.tenancyContext.getSystemUser();
 

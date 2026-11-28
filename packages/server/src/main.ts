@@ -32,4 +32,11 @@ async function bootstrap() {
 
   await app.listen(process.env.PORT ?? 3000);
 }
+// Berkaos: log instead of crashing on stray async errors (e.g. "connect ECONNREFUSED :587" when
+// a mail is sent without SMTP). Node 18 exits on unhandled rejections by default.
+process.on('unhandledRejection', (reason) => {
+  // eslint-disable-next-line no-console
+  console.error('[berkaos] unhandled rejection (server kept running):', reason);
+});
+
 bootstrap();
