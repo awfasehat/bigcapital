@@ -1,5 +1,5 @@
 // Berkaos: "DP %" helper next to the invoice message.
-// Keeps one line "DP 60% sejumlah Rp3.834.000" at the top of the invoice message, recalculated from the
+// Keeps one line "DP 60% sejumlah Rp 3.834.000" at the top of the invoice message, recalculated from the
 // invoice total. Empty or 0 removes the line. Other message lines are left untouched.
 // New invoices start at 60%; existing invoices only get a line if they already had one.
 import { InputGroup } from '@blueprintjs/core';
@@ -10,11 +10,11 @@ import { useInvoiceFormContext } from './InvoiceFormProvider';
 import { useInvoiceTotal } from './utils';
 
 const DEFAULT_DP_PERCENT = '60';
-const DP_LINE = /^DP\s+(\d+(?:[.,]\d+)?)%\s+sejumlah\s+Rp[\d.,]*\s*$/im;
-const DP_LINE_GLOBAL = /^DP\s+\d+(?:[.,]\d+)?%\s+sejumlah\s+Rp[\d.,]*\s*$\n?/gim;
+const DP_LINE = /^DP\s+(\d+(?:[.,]\d+)?)%\s+sejumlah\s+Rp\s?[\d.,]*\s*$/im;
+const DP_LINE_GLOBAL = /^DP\s+\d+(?:[.,]\d+)?%\s+sejumlah\s+Rp\s?[\d.,]*\s*$\n?/gim;
 
 function rupiah(value: number): string {
-  return `Rp${Math.round(value)
+  return `Rp ${Math.round(value)
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 }
