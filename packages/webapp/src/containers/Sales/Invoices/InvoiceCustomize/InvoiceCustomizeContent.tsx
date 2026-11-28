@@ -83,24 +83,7 @@ function InvoiceCustomizeFormContent() {
               </Suspense>
             }
           />
-          <Tab
-            id={'payment-page'}
-            title={'Payment page'}
-            panel={
-              <Suspense fallback={<Spinner />}>
-                <InvoiceCustomizePaymentPreview />
-              </Suspense>
-            }
-          />
-          <Tab
-            id={'email-receipt'}
-            title={'Email receipt'}
-            panel={
-              <Suspense fallback={<Spinner />}>
-                <InvoiceCustomizeMailReceiptPreview mx={'auto'} />
-              </Suspense>
-            }
-          />
+          {/* Berkaos: no payment page / e-mail (no gateway, no SMTP); tabs hidden. */}
         </InvoiceCustomizeTabs>
       </ElementCustomize.PaperTemplate>
 

@@ -92,7 +92,7 @@ export function InvoiceCustomizeGeneralField() {
           </Stack>
         </Stack>
 
-        <InvoiceCustomizePaymentManage />
+        {/* Berkaos: no payment gateway */}
       </Overlay>
     </Stack>
   );

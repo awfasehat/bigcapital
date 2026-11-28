@@ -27,10 +27,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     text: <T id={'security.title'} />,
     href: '/preferences/security',
   },
-  {
-    text: 'Payment Methods',
-    href: '/preferences/payment-methods',
-  },
+  // Berkaos: no payment gateway, menu hidden (route still exists).
   {
     text: <T id={'preferences.estimates'} />,
     href: '/preferences/estimates',

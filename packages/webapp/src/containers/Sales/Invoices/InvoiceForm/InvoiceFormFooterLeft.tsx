@@ -48,6 +48,9 @@ export function InvoiceFormFooterLeft() {
         />
       </TermsConditsFormGroup>
 
+      {/* Berkaos: payment gateway options hidden (not used). */}
+      {false && (
+        <>
       {/* --------- Payment Options --------- */}
       <PaymentOptionsFormGroup
         label={'Payment Options'}
@@ -77,6 +80,8 @@ export function InvoiceFormFooterLeft() {
           )}
         </PaymentOptionsText>
       </PaymentOptionsFormGroup>
+        </>
+      )}
     </Stack>
   );
 }
