@@ -2904,5 +2904,7 @@
   "berkaos.add_user.submit": "Add",
   "berkaos.add_user.success": "User added. They can sign in now.",
   "berkaos.add_user.password_min": "Password must be at least 10 characters.",
-  "berkaos.add_user.password_hint": "At least 10 characters. Visible on purpose so you can copy it."
+  "berkaos.add_user.password_hint": "At least 10 characters. Visible on purpose so you can copy it.",
+  "berkaos.dashboard.omset": "Revenue received · {month}",
+  "berkaos.dashboard.omset_count": "{count} payments in"
 }

@@ -2900,5 +2900,7 @@
   "berkaos.add_user.submit": "Tambah",
   "berkaos.add_user.success": "Pengguna ditambahkan dan sudah bisa masuk.",
   "berkaos.add_user.password_min": "Password minimal 10 karakter.",
-  "berkaos.add_user.password_hint": "Minimal 10 karakter. Sengaja terlihat supaya bisa disalin."
+  "berkaos.add_user.password_hint": "Minimal 10 karakter. Sengaja terlihat supaya bisa disalin.",
+  "berkaos.dashboard.omset": "Omset · {month}",
+  "berkaos.dashboard.omset_count": "{count} pembayaran masuk"
 }

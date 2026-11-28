@@ -13,11 +13,13 @@ import { Link, useHistory } from 'react-router-dom';
 import { useApiFetcher } from '@/hooks/useRequest';
 import { useCashflowAccounts } from '@/hooks/query/cashflow-accounts';
 import { useInvoices } from '@/hooks/query/invoices';
+import { usePaymentReceives } from '@/hooks/query/payment-receives/queries';
+import { useReceipts } from '@/hooks/query/receipts/queries';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { formattedAmount } from '@/utils';
 import '@/style/pages/HomePage/BerkaosDashboard.scss';
 
-type Total = { amount?: number; formattedAmount?: string; date?: string };
+type Total = { amount?: number; formattedAmount?: string; date?: string; total?: Total };
 type PLNode = {
   id: string | number;
   total?: Total;
@@ -59,6 +61,29 @@ function useAging(kind: 'receivable' | 'payable') {
   });
 }
 
+/** Money received this month: payments received + closed cash sales (Penjualan Tunai). */
+function useMonthlyOmset() {
+  const payments = usePaymentReceives({ page: 1, pageSize: 500 } as any);
+  const receipts = useReceipts({ page: 1, pageSize: 500 } as any);
+  const start = moment().startOf('month');
+  const end = moment().endOf('month');
+  const inMonth = (d?: string) => !!d && moment(d).isBetween(start, end, 'day', '[]');
+  const list = (r: any): any[] => r?.data?.data || r?.data?.paymentReceives || r?.data?.saleReceipts || [];
+
+  const paid = list(payments).filter((p) => inMonth(p.paymentDate));
+  const cashSales = list(receipts).filter((r) => r.closed && inMonth(r.receiptDate));
+  const amount =
+    paid.reduce((sum, p) => sum + (Number(p.amount) || 0), 0) +
+    cashSales.reduce((sum, r) => sum + (Number(r.total ?? r.amount) || 0), 0);
+
+  return {
+    amount,
+    count: paid.length + cashSales.length,
+    isLoading: payments.isLoading || receipts.isLoading,
+    isError: payments.isError && receipts.isError,
+  };
+}
+
 /* ------------------------------ helpers ------------------------------- */
 
 const compact = (n: number) =>
@@ -73,7 +98,7 @@ function seriesOf(nodes: PLNode[] | undefined, ids: string[]): number[] {
     .filter((n) => ids.includes(String(n.id)))
     .forEach((n) => {
       (n.horizontalTotals || []).slice(-MONTHS).forEach((t, i) => {
-        out[i] += Number(t?.amount) || 0;
+        out[i] += Number(t?.total?.amount ?? t?.amount) || 0;
       });
     });
   return out;
@@ -167,7 +192,9 @@ function IncomeExpenseChart({
 function OverdueInvoices() {
   const history = useHistory();
   const { data, isLoading } = useInvoices({
-    viewSlug: 'overdue',
+    filterRoles: [
+      { fieldKey: 'status', comparator: 'equals', value: 'overdue', index: 1, condition: '&&' },
+    ],
     page: 1,
     pageSize: 6,
   } as any);
@@ -226,7 +253,7 @@ export function BerkaosDashboard() {
   const baseCurrency = useCurrentOrganizationBaseCurrency() || 'IDR';
   const pl = useMonthlyProfitLoss();
   const ar = useAging('receivable');
-  const ap = useAging('payable');
+  const omset = useMonthlyOmset();
   const cash = useCashflowAccounts({});
 
   const nodes: PLNode[] = (pl.data as any)?.data || [];
@@ -242,9 +269,9 @@ export function BerkaosDashboard() {
   const incomeThisMonth = income[MONTHS - 1];
 
   const arData = (ar.data as any)?.data;
-  const apData = (ap.data as any)?.data;
-  const arOverdue = (arData?.total?.amount || 0) - (arData?.current?.amount || 0);
-  const apOverdue = (apData?.total?.amount || 0) - (apData?.current?.amount || 0);
+  // Aging response: data.total = { current, aging[], total }.
+  const arTotal = Number(arData?.total?.total?.amount) || 0;
+  const arOverdue = arTotal - (Number(arData?.total?.current?.amount) || 0);
 
   const accounts: any[] = Array.isArray(cash.data) ? (cash.data as any[]) : [];
   const cashTotal = accounts.reduce((sum, a) => sum + (Number(a.amount) || 0), 0);
@@ -259,7 +286,7 @@ export function BerkaosDashboard() {
           label={intl.get('berkaos.dashboard.receivables')}
           tone="indigo"
           loading={ar.isLoading}
-          value={dash(ar, arData?.total?.formattedAmount ?? fmt(0))}
+          value={dash(ar, fmt(arTotal))}
           sub={dash(
             ar,
             arOverdue > 0 ? (
@@ -273,21 +300,12 @@ export function BerkaosDashboard() {
           to="/financial-reports/receivable-aging-summary"
         />
         <StatCard
-          label={intl.get('berkaos.dashboard.payables')}
+          label={intl.get('berkaos.dashboard.omset', { month: moment().format('MMMM') })}
           tone="gold"
-          loading={ap.isLoading}
-          value={dash(ap, apData?.total?.formattedAmount ?? fmt(0))}
-          sub={dash(
-            ap,
-            apOverdue > 0 ? (
-              <span className="tone-red">
-                {intl.get('berkaos.dashboard.overdue_amount', { amount: fmt(apOverdue) })}
-              </span>
-            ) : (
-              intl.get('berkaos.dashboard.nothing_overdue')
-            ),
-          )}
-          to="/financial-reports/payable-aging-summary"
+          loading={omset.isLoading}
+          value={dash(omset, fmt(omset.amount))}
+          sub={intl.get('berkaos.dashboard.omset_count', { count: omset.count })}
+          to="/payments-received"
         />
         <StatCard
           label={intl.get('berkaos.dashboard.cash_bank')}
