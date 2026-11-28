@@ -2898,5 +2898,11 @@
   "berkaos.dashboard.loading": "Loading…",
   "berkaos.dashboard.no_overdue": "No overdue invoices 🎉",
   "berkaos.dashboard.due_on": "due {date}",
-  "berkaos.dashboard.days_late": "{days} days late"
+  "berkaos.dashboard.days_late": "{days} days late",
+  "berkaos.add_user.title": "Add User",
+  "berkaos.add_user.intro": "Create an account directly. Share the email and password with your teammate (e.g. via WhatsApp); they can change the password after signing in.",
+  "berkaos.add_user.submit": "Add",
+  "berkaos.add_user.success": "User added. They can sign in now.",
+  "berkaos.add_user.password_min": "Password must be at least 10 characters.",
+  "berkaos.add_user.password_hint": "At least 10 characters. Visible on purpose so you can copy it."
 }

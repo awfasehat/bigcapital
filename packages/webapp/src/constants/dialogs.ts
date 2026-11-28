@@ -2,6 +2,7 @@ export enum DialogsName {
   AccountForm = 'account-form',
   CurrencyForm = 'currency-form',
   InviteForm = 'invite-user',
+  BerkaosAddUser = 'berkaos-add-user', // Berkaos
   UserForm = 'user-form',
   ExchangeRateForm = 'exchangeRate-form',
   ItemCategoryForm = 'item-category-form',

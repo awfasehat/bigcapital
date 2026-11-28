@@ -22,6 +22,8 @@ import { InviteTenantUserService } from './commands/InviteUser.service';
 import { UserTenant } from '../System/models/UserTenant.model';
 import { UsersInviteController } from './UsersInvite.controller';
 import { UsersInvitePublicController } from './UsersInvitePublic.controller';
+import { BerkaosAddUserController } from './BerkaosAddUser.controller';
+import { BerkaosAddUserService } from './BerkaosAddUser.service';
 import { InjectSystemModel } from '../System/SystemModels/SystemModels.module';
 import { SendInviteUserMailQueue } from './Users.constants';
 import InviteSendMainNotificationSubscribe from './subscribers/InviteSendMailNotification.subscriber';
@@ -63,11 +65,13 @@ const models = [InjectSystemModel(UserInvite), InjectSystemModel(UserTenant)];
     SendInviteUserMailProcessor,
     SendInviteUsersMailMessage,
     UsersApplication,
+    BerkaosAddUserService, // Berkaos
   ],
   controllers: [
     UsersController,
     UsersInviteController,
     UsersInvitePublicController,
+    BerkaosAddUserController, // Berkaos
   ],
 })
 export class UsersModule {}

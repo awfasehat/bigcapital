@@ -40,6 +40,10 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/server/src/modules/{SaleInvoices,SaleEstimates,SaleReceipts,CreditNotes,PaymentReceived}/constants.ts`, `SaleInvoices/utils.ts`, `SaleReceipts/utils.ts` | Default PDF labels → Indonesian (`Ditagihkan Kepada`, `Jatuh Tempo`, `Sisa Tagihan`, `Diskon`, ...) | The predefined "Standard Template" stores no labels, so these defaults are what its PDFs show |
 | `shared/pdf-templates/src/components/{Invoice,Estimate,Receipt,CreditNote,PaymentReceived}PaperTemplate.tsx` | Default label props, big titles (Tagihan, Penawaran, Penjualan Tunai, Nota Kredit, Pembayaran) and payment table headers → Indonesian | Indonesian PDFs |
 | `packages/webapp/src/containers/Sales/*/*Customize/constants.ts` (5 files) | Initial label values of the Customize template form → Indonesian | New templates start in Indonesian |
+| `packages/server/src/modules/UsersModule/BerkaosAddUser.{controller,service}.ts`, `dtos/BerkaosAddUser.dto.ts` | **New.** `POST /api/berkaos/users`: add a user directly (name, email, password, role), **Admin only**. Reuses upstream `InviteTenantUserService.sendInvite` + `AcceptInviteUserService.acceptInvite` (no new account logic). Side effect: the upstream invite-mail job is still queued; without SMTP it just fails | Owner: no email/SMTP, add users directly |
+| `packages/server/src/modules/UsersModule/Users.module.ts` | Registers the controller + service above (2 lines) | Same |
+| `packages/webapp/src/containers/Dialogs/BerkaosAddUserDialog/index.tsx` | **New.** "Tambah Pengguna" dialog (plain `fetch` to the endpoint above, not the typed SDK) | Same |
+| `packages/webapp/src/constants/dialogs.ts`, `components/DialogsContainer.tsx`, `containers/Preferences/Users/UsersActions.tsx` | Register the dialog; the primary Users button opens "Tambah Pengguna" instead of "Undang Pengguna" (invite dialog file untouched) | Same |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)

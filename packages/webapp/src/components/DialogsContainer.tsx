@@ -17,6 +17,7 @@ import { index as CustomerOpeningBalanceDialog } from '@/containers/Dialogs/Cust
 import { ExportDialog } from '@/containers/Dialogs/ExportDialog';
 import { index as InventoryAdjustmentDialog } from '@/containers/Dialogs/InventoryAdjustmentFormDialog';
 import { index as InviteUserDialog } from '@/containers/Dialogs/InviteUserDialog';
+import { BerkaosAddUserDialog } from '@/containers/Dialogs/BerkaosAddUserDialog';
 import { index as ItemCategoryDialog } from '@/containers/Dialogs/ItemCategoryDialog';
 import { index as KeyboardShortcutsDialog } from '@/containers/Dialogs/keyboardShortcutsDialog';
 import { index as LockingTransactionsDialog } from '@/containers/Dialogs/LockingTransactionsDialog';
@@ -57,6 +58,7 @@ export default function DialogsContainer() {
       <AccountDialog dialogName={DialogsName.AccountForm} />
       <CurrencyFormDialog dialogName={DialogsName.CurrencyForm} />
       <InviteUserDialog dialogName={DialogsName.InviteForm} />
+      <BerkaosAddUserDialog dialogName={DialogsName.BerkaosAddUser} />
       <UserFormDialog dialogName={DialogsName.UserForm} />
       <ItemCategoryDialog dialogName={DialogsName.ItemCategoryForm} />
       <InventoryAdjustmentDialog

@@ -10,8 +10,9 @@ import {
 
 function UsersActionsInner({ openDialog }: WithDialogActionsProps) {
   const history = useHistory();
+  // Berkaos: add the user directly (name + email + password); no invite email is sent.
   const onClickNewUser = () => {
-    openDialog('invite-user');
+    openDialog('berkaos-add-user');
   };
   const onClickNewRole = () => {
     history.push('/preferences/roles');
@@ -24,7 +25,7 @@ function UsersActionsInner({ openDialog }: WithDialogActionsProps) {
         onClick={onClickNewUser}
         intent={Intent.PRIMARY}
       >
-        <T id={'invite_user'} />
+        <T id={'berkaos.add_user.title'} />
       </Button>
 
       <Button

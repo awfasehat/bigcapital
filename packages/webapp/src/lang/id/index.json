@@ -2894,5 +2894,11 @@
   "berkaos.dashboard.loading": "Memuat…",
   "berkaos.dashboard.no_overdue": "Tidak ada tagihan terlambat 🎉",
   "berkaos.dashboard.due_on": "jatuh tempo {date}",
-  "berkaos.dashboard.days_late": "telat {days} hari"
+  "berkaos.dashboard.days_late": "telat {days} hari",
+  "berkaos.add_user.title": "Tambah Pengguna",
+  "berkaos.add_user.intro": "Buat akun langsung. Kirim email dan password ke rekan tim (misalnya lewat WA); password bisa diganti sendiri setelah masuk.",
+  "berkaos.add_user.submit": "Tambah",
+  "berkaos.add_user.success": "Pengguna ditambahkan dan sudah bisa masuk.",
+  "berkaos.add_user.password_min": "Password minimal 10 karakter.",
+  "berkaos.add_user.password_hint": "Minimal 10 karakter. Sengaja terlihat supaya bisa disalin."
 }
