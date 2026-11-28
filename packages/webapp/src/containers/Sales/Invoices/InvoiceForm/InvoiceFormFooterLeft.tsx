@@ -5,6 +5,7 @@ import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import styled from 'styled-components';
 import { useInvoiceFormContext } from './InvoiceFormProvider';
+import { BerkaosDpField } from './BerkaosDpField';
 import { FFormGroup, FEditableText, Box, Group, Stack } from '@/components';
 import { PaymentOptionsButtonPopver } from '@/containers/PaymentMethods/SelectPaymentMethodPopover';
 import { MastercardIcon } from '@/icons/Mastercard';
@@ -25,6 +26,8 @@ export function InvoiceFormFooterLeft() {
         name={'invoiceMessage'}
         label={intl.get('invoice_message')}
       >
+        {/* Berkaos: DP % line kept in the message */}
+        <BerkaosDpField />
         <FEditableText
           name={'invoiceMessage'}
           placeholder={intl.get('invoice_form.invoice_message.placeholder')}
