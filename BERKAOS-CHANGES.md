@@ -13,7 +13,7 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/webapp/src/style/berkaos-theme.scss` | **New.** Light-mode CSS variable overrides (primary blue, white sidebar, table/header colors), sidebar item/icon styling, Sora headings, 8px radius | Berkaos look in one file, so merges stay easy |
 | `packages/webapp/src/style/App.scss` | Import `berkaos-theme` at the very end | Theme must load last |
 | `packages/webapp/src/style/_variables.scss` | `$blue1/$blue2/$blue3` → Berkaos blues, `'Inter'` first in `$pt-font-family`, checkbox colors use `$blue1` | Compile-time SCSS values cannot be overridden from CSS |
-| `packages/webapp/index.html` | Title "Berkaos Finance", Berkaos favicons, Google Fonts (Inter + Sora), theme color | Branding |
+| `packages/webapp/index.html` | Title "Keuangan Berkaos", Berkaos favicons, Google Fonts (Inter + Sora), theme color | Branding |
 | `packages/webapp/public/berkaos/*` | **New.** Logo SVG + favicons (copied from the Super App) | Branding assets |
 | `packages/webapp/src/components/Icons/BerkaosLogo.tsx` | **New.** `<img>` logo component (the logo has 2 colors, so it cannot be an Icon path) | Logo |
 | `packages/webapp/src/containers/Authentication/Authentication.tsx`, `AuthContainer.tsx`, `src/components/Dashboard/BigcapitalLoading.tsx`, `DashboardErrorBoundary.tsx` | Bigcapital logo → `BerkaosLogo` (light mode) | Logo |
@@ -24,7 +24,8 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/webapp/src/containers/Authentication/AuthInsider.tsx`, `Authentication.tsx`, `AuthContainer.tsx` | Bigcapital logo footer hidden (`copyright` default `false`); Berkaos logo centered (flex, the `<img>` is `display:block`) | Owner: logo in the middle, no Bigcapital logo |
 | `packages/webapp/src/components/Dashboard/DashboardSplitePane.tsx` | Sidebar 260px default (240-320), 74px when collapsed, new localStorage key `berkaos-dashboard-size` | Room for descriptions, Super App collapsed width |
 | `packages/webapp/index.html` (body), `public/preload-theme.js` | Removed the hardcoded `bp4-dark` body class; light mode by default, dark only if `localStorage.theme === 'dark'` | Upstream v0.25.48 always started in dark mode, which hid the Berkaos (light) theme |
-| `packages/webapp/src/constants/app.tsx` | `app_name` → "Berkaos Finance" | Browser tab title suffix |
+| `packages/webapp/src/constants/app.tsx` | `app_name` → "Keuangan Berkaos" (was "Berkaos Finance" until 28 Nov) | Browser tab title suffix |
+| `packages/webapp/src/components/Dashboard/DashboardDocumentTitle.tsx` | On the homepage the tab says "Beranda \| Keuangan Berkaos" (the page header still shows the organization name) | Owner request |
 | `packages/webapp/src/components/Dashboard/TopbarUser.tsx` | Added "View all workspaces" and "Create workspace" (moved from the old sidebar head menu), so the top-right avatar holds every account/workspace action | Owner: one account menu, top right |
 | `packages/webapp/src/components/Dashboard/DashboardTopbar/DashboardTopbar.tsx` | Removed the sidebar hamburger toggle (the sidebar has its own collapse button); avatar kept; "Quick new" wrapped in `.bk-quick-new` for the pink style | Super App page header |
 | `packages/webapp/src/ee/workspaces/containers/OrganizationsListDrawer/OrganizationsListDrawerHeader.tsx`, `OrganizationsListDrawerContent.tsx`, `OrganizationsListWorkspaceCell.tsx`, `CreateWorkspaceDrawer/CreateWorkspaceForm.tsx`, `src/ee/workspaces/style/containers/Workspaces/OrganizationsListDrawer.scss` | Hardcoded white (dark-only) colors → Berkaos light colors | Upstream drew these drawers for dark mode only; text was invisible in light mode |
