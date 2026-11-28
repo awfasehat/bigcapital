@@ -122,7 +122,8 @@ export interface InvoicePaperTemplateProps extends PaperTemplateProps {
   taxes?: Array<InvoiceTaxLine>;
 }
 
-export function InvoicePaperTemplate({
+// Berkaos: upstream layout kept (unused); InvoicePaperTemplate is the Jurnal-style layout below.
+export function InvoicePaperTemplateUpstream({
   // # Colors
   primaryColor,
   secondaryColor,
@@ -366,3 +367,6 @@ export function InvoicePaperTemplate({
     </PaperTemplate>
   );
 }
+
+// Berkaos: invoices use the Jurnal-style layout (see BerkaosInvoicePaperTemplate.tsx).
+export { BerkaosInvoicePaperTemplate as InvoicePaperTemplate } from './BerkaosInvoicePaperTemplate';

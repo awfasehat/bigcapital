@@ -33,9 +33,23 @@ export class GetOrganizationBrandingAttributesService {
       }
     }
 
+    // Berkaos: structured company details for the Jurnal-style invoice header.
+    // An e-mail typed in "Address 2" (Preferences > General) is shown as "Email: ...".
+    const addr = (tenantMetadata?.address || {}) as Record<string, string>;
+    const address2IsEmail = /@/.test(addr.address2 || '');
+    const companyAddressLines = [
+      addr.address1,
+      address2IsEmail ? '' : addr.address2,
+      [addr.city, addr.stateProvince, addr.postalCode].filter(Boolean).join(', '),
+    ].filter((line) => line && String(line).trim());
+
     return {
       companyName,
       companyAddress,
+      companyAddressLines,
+      companyPhone: addr.phone || '',
+      companyEmail: address2IsEmail ? addr.address2 : '',
+      companyTaxNumber: (tenantMetadata as any)?.taxNumber || '',
       companyLogoUri: companyLogoUri ?? undefined,
       companyLogoKey,
       primaryColor,

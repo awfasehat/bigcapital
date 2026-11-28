@@ -2,6 +2,13 @@ import { pickBy } from 'lodash';
 import { InvoicePdfTemplateAttributes } from './SaleInvoice.types';
 import { SaleInvoiceResponseDto } from './dtos/SaleInvoiceResponse.dto';
 import { contactAddressTextFormat } from '@/utils/address-text-format';
+import { DiscountType } from '@/common/types/Discount';
+import {
+  berkaosCustomerFields,
+  formatIdr,
+  formatQty,
+  terbilangRupiah,
+} from './berkaos-invoice.utils';
 
 export const mergePdfTemplateWithDefaultAttributes = (
   brandingTemplate?: Record<string, any>,
@@ -19,7 +26,7 @@ export const mergePdfTemplateWithDefaultAttributes = (
 
 export const transformInvoiceToPdfTemplate = (
   invoice: SaleInvoiceResponseDto,
-): Partial<InvoicePdfTemplateAttributes> => {
+): Partial<InvoicePdfTemplateAttributes> & Record<string, any> => {
   return {
     dueDate: invoice.dueDateFormatted,
     dateIssue: invoice.invoiceDateFormatted,
@@ -49,5 +56,38 @@ export const transformInvoiceToPdfTemplate = (
       ? `Diskon [${invoice.discountPercentageFormatted}]`
       : 'Diskon',
     customerAddress: contactAddressTextFormat(invoice.customer),
+
+    // Berkaos: Jurnal-style invoice (Indonesian number format, terbilang, customer box).
+    ...berkaosCustomerFields(invoice.customer),
+    total: formatIdr(invoice.total),
+    subtotal: formatIdr(invoice.subtotal),
+    paymentMade: formatIdr(invoice.paymentAmount),
+    dueAmount: formatIdr(invoice.dueAmount),
+    discount: invoice.discountAmount ? formatIdr(invoice.discountAmount) : '',
+    hasPayment: Number(invoice.paymentAmount || 0) > 0,
+    isPaid: Number(invoice.dueAmount || 0) <= 0,
+    amountInWords: terbilangRupiah(invoice.total),
+    showLineDiscount: invoice.entries.some((e) => Number(e.discount || 0) > 0),
+    lines: invoice.entries.map((entry) => ({
+      item: entry.item?.name ?? '',
+      description: entry.description,
+      quantity: formatQty(entry.quantity),
+      rate: formatIdr(entry.rate),
+      discount:
+        entry.discountType === DiscountType.Amount
+          ? formatIdr(entry.discount)
+          : `${Number(entry.discount || 0).toFixed(1)}%`,
+      total: formatIdr(
+        (entry as any).total ??
+          entry.quantity * entry.rate -
+            (entry.discountType === DiscountType.Amount
+              ? Number(entry.discount || 0)
+              : (entry.quantity * entry.rate * Number(entry.discount || 0)) / 100),
+      ),
+    })),
+    taxes: invoice.taxes.map((tax) => ({
+      label: tax.name,
+      amount: formatIdr((tax as any).taxRateAmount),
+    })),
   };
 };

@@ -62,6 +62,11 @@ export interface ICreateInvoicePdfTemplateDTO {
 }
 
 export interface CommonOrganizationBrandingAttributes {
+  // Berkaos: Jurnal-style invoice header
+  companyAddressLines?: string[];
+  companyPhone?: string;
+  companyEmail?: string;
+  companyTaxNumber?: string;
   companyName?: string;
   primaryColor?: string;
   companyLogoKey?: string;

@@ -45,6 +45,11 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/server/src/modules/UsersModule/Users.module.ts` | Registers the controller + service above (2 lines) | Same |
 | `packages/webapp/src/containers/Dialogs/BerkaosAddUserDialog/index.tsx` | **New.** "Tambah Pengguna" dialog (plain `fetch` to the endpoint above, not the typed SDK) | Same |
 | `packages/webapp/src/constants/dialogs.ts`, `components/DialogsContainer.tsx`, `containers/Preferences/Users/UsersActions.tsx` | Register the dialog; the primary Users button opens "Tambah Pengguna" instead of "Undang Pengguna" (invite dialog file untouched) | Same |
+| `shared/pdf-templates/src/components/BerkaosInvoicePaperTemplate.tsx` | **New.** Invoice PDF in the old Mekari Jurnal layout (Indonesian): kop (name, address, Telp, Email, NPWP, logo), FAKTUR title, PELANGGAN + JATUH TEMPO boxes, bordered item table (NO./KETERANGAN/QTY/HARGA SATUAN/[DISKON]/JUMLAH), totals (TOTAL blue, Sisa Tagihan = LUNAS when 0), PESAN (customer note), DETAIL PEMBAYARAN (terms, `LABEL: value` lines), TERBILANG, signature line | Owner: invoices must look exactly like the Jurnal ones |
+| `shared/pdf-templates/src/components/InvoicePaperTemplate.tsx` | Upstream function renamed `InvoicePaperTemplateUpstream`; `InvoicePaperTemplate` re-exported from the Berkaos file (PDF + Customize preview use it) | Same |
+| `packages/server/src/modules/SaleInvoices/berkaos-invoice.utils.ts` | **New.** `terbilang`, Indonesian number format (127.800,00), customer box fields | Same |
+| `packages/server/src/modules/SaleInvoices/utils.ts` | `transformInvoiceToPdfTemplate` adds Indonesian-formatted amounts, terbilang, customer name/address/phone, `isPaid`, `hasPayment`, line discount column | Same |
+| `packages/server/src/modules/PdfTemplate/queries/GetOrganizationBrandingAttributes.service.ts`, `PdfTemplate/types.ts` | Adds `companyAddressLines`, `companyPhone`, `companyEmail` (= Address 2 when it contains `@`), `companyTaxNumber` | Same |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
