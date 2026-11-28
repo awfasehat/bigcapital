@@ -98,7 +98,8 @@ export interface EstimatePaperTemplateProps extends PaperTemplateProps {
   showLineDiscount?: boolean;
 }
 
-export function EstimatePaperTemplate({
+// Berkaos: upstream layout kept (unused); EstimatePaperTemplate is the Jurnal-style penawaran below.
+export function EstimatePaperTemplateUpstream({
   primaryColor,
   secondaryColor,
 
@@ -308,3 +309,6 @@ export function EstimatePaperTemplate({
     </PaperTemplate>
   );
 }
+
+// Berkaos: penawaran uses the Jurnal-style layout (see BerkaosEstimatePaperTemplate.tsx).
+export { BerkaosEstimatePaperTemplate as EstimatePaperTemplate } from './BerkaosEstimatePaperTemplate';

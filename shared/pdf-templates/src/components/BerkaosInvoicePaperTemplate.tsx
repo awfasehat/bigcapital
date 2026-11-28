@@ -28,6 +28,13 @@ export interface BerkaosInvoicePaperTemplateProps extends InvoicePaperTemplatePr
   hasPayment?: boolean;
   isPaid?: boolean;
   amountInWords?: string;
+  // Reuse for other documents (e.g. Penawaran): labels and sections.
+  docTitle?: string;
+  numberLabel?: string;
+  dueLabel?: string;
+  footerLabel?: string;
+  compactCustomer?: boolean;
+  showBalance?: boolean;
 }
 
 const B = '1px solid #000';
@@ -90,6 +97,12 @@ export function BerkaosInvoicePaperTemplate(
     statement = '',
     termsConditions = '',
     amountInWords = 'SERATUS DUA PULUH TUJUH RIBU DELAPAN RATUS RUPIAH',
+    docTitle = 'FAKTUR',
+    numberLabel = 'FAKTUR #',
+    dueLabel = 'JATUH TEMPO',
+    footerLabel = 'Faktur Penjualan',
+    compactCustomer = false,
+    showBalance = true,
   } = props;
 
   const message = lines(statement);
@@ -126,7 +139,7 @@ export function BerkaosInvoicePaperTemplate(
     ...(taxes || []).map((t) => ({ label: t.label, value: t.amount })),
     { label: 'TOTAL', value: total || '', strong: true },
     ...(hasPayment ? [{ label: 'Bayaran Diterima', value: paymentMade || '' }] : []),
-    { label: 'Sisa Tagihan', value: isPaid ? 'LUNAS' : dueAmount || '' },
+    ...(showBalance ? [{ label: 'Sisa Tagihan', value: isPaid ? 'LUNAS' : dueAmount || '' }] : []),
   ];
 
   return (
@@ -170,7 +183,7 @@ export function BerkaosInvoicePaperTemplate(
         <table style={{ borderCollapse: 'collapse', alignSelf: 'flex-start' }}>
           <tbody>
             <tr>
-              <td style={{ fontWeight: 700, padding: '0 28px 4px 0' }}>FAKTUR #</td>
+              <td style={{ fontWeight: 700, padding: '0 28px 4px 0' }}>{numberLabel}</td>
               <td style={{ padding: '0 14px 4px 0' }}>:</td>
               <td style={{ paddingBottom: 4 }}>{invoiceNumber}</td>
             </tr>
@@ -186,21 +199,25 @@ export function BerkaosInvoicePaperTemplate(
       {/* Judul */}
       <div style={{ display: 'flex', alignItems: 'center', margin: '30px 0 34px' }}>
         <div style={{ flex: 1, borderTop: '1px solid #999' }} />
-        <div style={{ fontSize: 20, padding: '0 18px' }}>FAKTUR</div>
+        <div style={{ fontSize: 20, padding: '0 18px', textAlign: 'center', maxWidth: 190, lineHeight: 1.3 }}>{docTitle}</div>
         <div style={{ width: '28%', borderTop: '1px solid #999' }} />
       </div>
 
       {/* Pelanggan */}
       <div style={{ marginBottom: 4 }}>PELANGGAN</div>
       <div style={{ display: 'flex', gap: 30, marginBottom: 32 }}>
-        <div style={{ ...box, flex: 1, marginBottom: 0, padding: '4px 6px', minHeight: 70 }}>
+        <div style={{ ...box, flex: 1, marginBottom: 0, padding: compactCustomer ? '1px 6px' : '4px 6px', minHeight: compactCustomer ? 0 : 70 }}>
           <table style={{ borderCollapse: 'collapse', width: '100%' }}>
             <tbody>
               {[
                 ['NAMA', [customerName]],
-                ['ALAMAT', customerAddress],
-                ['TELP', [customerPhone]],
-                ['FAX', [customerFax]],
+                ...(compactCustomer
+                  ? []
+                  : [
+                      ['ALAMAT', customerAddress],
+                      ['TELP', [customerPhone]],
+                      ['FAX', [customerFax]],
+                    ]),
               ].map(([label, value]) => (
                 <tr key={label as string}>
                   <td style={{ width: 108, padding: '1px 0', verticalAlign: 'top' }}>{label as string}</td>
@@ -214,8 +231,8 @@ export function BerkaosInvoicePaperTemplate(
             </tbody>
           </table>
         </div>
-        <div style={{ ...box, width: '40%', marginBottom: 0, display: 'flex', alignItems: 'center', padding: '0 6px' }}>
-          <div style={{ width: 140 }}>JATUH TEMPO</div>
+        <div style={{ ...box, width: '40%', marginBottom: 0, display: 'flex', alignItems: compactCustomer ? 'flex-start' : 'center', padding: compactCustomer ? '1px 6px' : '0 6px' }}>
+          <div style={{ width: 140 }}>{dueLabel}</div>
           <div>{dueDate}</div>
         </div>
       </div>
@@ -327,7 +344,7 @@ export function BerkaosInvoicePaperTemplate(
           fontSize: 11,
         }}
       >
-        Faktur Penjualan #{invoiceNumber}
+        {footerLabel} #{invoiceNumber}
       </div>
     </div>
   );

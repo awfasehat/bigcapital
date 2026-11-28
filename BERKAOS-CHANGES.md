@@ -59,6 +59,8 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/server/src/modules/UsersModule/subscribers/InviteSendMailNotification.subscriber.ts` | Skips the invite mail when `berkaosSkipInviteMail` is set in CLS | See Tambah Pengguna row |
 | `shared/pdf-templates/src/components/BerkaosPaymentReceivedPaperTemplate.tsx` (new), `PaymentReceivedPaperTemplate.tsx` | Penerimaan Pembayaran PDF = **KWITANSI** (owner's sample): kop + logo, No., Telah Diterima Dari, Banyaknya Uang (terbilang), Untuk Pembayaran (paid invoice numbers), date + company, orange Jumlah box, Nama/Posisi lines. Upstream renamed `PaymentReceivedPaperTemplateUpstream` | Owner: kwitansi |
 | `packages/server/src/modules/PaymentReceived/utils.ts`, `SaleInvoices/berkaos-invoice.utils.ts` | Kwitansi fields: `amountInWords`, `amountKwitansi` (Rp. 302.500), `paymentDateLong` (28 November 2026), `forPayment` | Same |
+| `shared/pdf-templates/src/components/BerkaosEstimatePaperTemplate.tsx` (new), `EstimatePaperTemplate.tsx`, `BerkaosInvoicePaperTemplate.tsx` (label/section props) | Penawaran Penjualan PDF in the Jurnal layout: reuses the invoice template with PENAWARAN #, BERLAKU HINGGA, NAMA-only customer box, no Sisa Tagihan. Upstream renamed `EstimatePaperTemplateUpstream` | Owner: penawaran like Jurnal |
+| `packages/server/src/modules/SaleEstimates/utils.ts` | Estimate PDF fields: Indonesian amounts, DD/MM/YYYY dates, terbilang, customer fields, line discount | Same |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
