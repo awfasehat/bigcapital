@@ -131,6 +131,7 @@ export function BerkaosInvoicePaperTemplate(
 
   return (
     <div
+      className="bk-invoice"
       style={{
         fontFamily: font,
         fontSize: 12,
@@ -145,6 +146,8 @@ export function BerkaosInvoicePaperTemplate(
         lineHeight: 1.45,
       }}
     >
+      {/* In the PDF (print) the page grows with the content and the footer sits at the bottom of every page. */}
+      <style>{`@media print { .bk-invoice { width: auto !important; min-height: 0 !important; } .bk-invoice-footer { position: fixed !important; left: 56px !important; right: 56px !important; bottom: 12px !important; } }`}</style>
       {/* Kop */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div style={{ fontSize: 20, fontWeight: 700, textTransform: 'uppercase', paddingTop: 6 }}>
@@ -314,6 +317,7 @@ export function BerkaosInvoicePaperTemplate(
 
       {/* Kaki */}
       <div
+        className="bk-invoice-footer"
         style={{
           position: 'absolute',
           left: 56,

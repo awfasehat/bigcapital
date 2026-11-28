@@ -3,6 +3,7 @@ import { InvoicePdfTemplateAttributes } from './SaleInvoice.types';
 import { SaleInvoiceResponseDto } from './dtos/SaleInvoiceResponse.dto';
 import { contactAddressTextFormat } from '@/utils/address-text-format';
 import { DiscountType } from '@/common/types/Discount';
+import * as moment from 'moment';
 import {
   berkaosCustomerFields,
   formatIdr,
@@ -61,6 +62,8 @@ export const transformInvoiceToPdfTemplate = (
   // Berkaos: Jurnal-style invoice (Indonesian number format, terbilang, customer box).
   const berkaos = {
     ...berkaosCustomerFields(invoice.customer),
+    dateIssue: moment(invoice.invoiceDate).format('DD/MM/YYYY'),
+    dueDate: moment(invoice.dueDate).format('DD/MM/YYYY'),
     total: formatIdr(invoice.total),
     subtotal: formatIdr(invoice.subtotal),
     paymentMade: formatIdr(invoice.paymentAmount),
