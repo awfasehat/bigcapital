@@ -79,3 +79,19 @@ export function berkaosCustomerFields(customer: any) {
     customerFax: '',
   };
 }
+
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+/** "2026-11-28" -> "28 November 2026" */
+export function tanggalPanjang(value: string | Date | null | undefined): string {
+  if (!value) return '';
+  const d = typeof value === 'string' ? new Date(`${value.slice(0, 10)}T00:00:00`) : value;
+  if (isNaN(d.getTime())) return '';
+  return `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+/** 302500 -> "Rp. 302.500" (kwitansi style, no decimals) */
+export function rupiahKwitansi(value: number | null | undefined): string {
+  const n = Math.round(Number(value || 0));
+  return `Rp. ${String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+}

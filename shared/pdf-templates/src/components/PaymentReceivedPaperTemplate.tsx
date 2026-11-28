@@ -56,7 +56,8 @@ export interface PaymentReceivedPaperTemplateProps extends PaperTemplateProps {
   showPaymentReceivedNumber?: boolean;
 }
 
-export function PaymentReceivedPaperTemplate({
+// Berkaos: upstream layout kept (unused); PaymentReceivedPaperTemplate is the kwitansi below.
+export function PaymentReceivedPaperTemplateUpstream({
   // # Colors
   primaryColor,
   secondaryColor,
@@ -180,3 +181,6 @@ export function PaymentReceivedPaperTemplate({
     </PaperTemplate>
   );
 }
+
+// Berkaos: payments received print as a KWITANSI (see BerkaosPaymentReceivedPaperTemplate.tsx).
+export { BerkaosPaymentReceivedPaperTemplate as PaymentReceivedPaperTemplate } from './BerkaosPaymentReceivedPaperTemplate';

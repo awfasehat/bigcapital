@@ -57,6 +57,8 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/webapp/src/containers/Sales/Invoices/InvoiceForm/BerkaosDpField.tsx` (new), `InvoiceFormFooterLeft.tsx` | "DP %" field above the invoice message: keeps a line `DP 60% sejumlah Rp3.834.000` (recalculated from the total) at the top of the message; empty/0 removes it. New invoices default to 60% | Owner: DP note without typing it by hand |
 | `packages/server/src/main.ts` | `process.on('unhandledRejection')` logs instead of exiting (an SMTP `ECONNREFUSED :587` from a mail job killed the server) | Stability without SMTP |
 | `packages/server/src/modules/UsersModule/subscribers/InviteSendMailNotification.subscriber.ts` | Skips the invite mail when `berkaosSkipInviteMail` is set in CLS | See Tambah Pengguna row |
+| `shared/pdf-templates/src/components/BerkaosPaymentReceivedPaperTemplate.tsx` (new), `PaymentReceivedPaperTemplate.tsx` | Penerimaan Pembayaran PDF = **KWITANSI** (owner's sample): kop + logo, No., Telah Diterima Dari, Banyaknya Uang (terbilang), Untuk Pembayaran (paid invoice numbers), date + company, orange Jumlah box, Nama/Posisi lines. Upstream renamed `PaymentReceivedPaperTemplateUpstream` | Owner: kwitansi |
+| `packages/server/src/modules/PaymentReceived/utils.ts`, `SaleInvoices/berkaos-invoice.utils.ts` | Kwitansi fields: `amountInWords`, `amountKwitansi` (Rp. 302.500), `paymentDateLong` (28 November 2026), `forPayment` | Same |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
