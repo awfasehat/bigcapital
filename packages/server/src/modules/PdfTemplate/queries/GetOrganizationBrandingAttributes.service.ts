@@ -27,7 +27,9 @@ export class GetOrganizationBrandingAttributesService {
     if (companyLogoKey) {
       try {
         companyLogoUri =
-          await this.getPresignedUrlService.getPresignedUrl(companyLogoKey);
+          await this.getPresignedUrlService.getPresignedUrl(companyLogoKey, {
+            internal: true, // Berkaos: rendered by Gotenberg inside Docker
+          });
       } catch {
         companyLogoUri = null;
       }

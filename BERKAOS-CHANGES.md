@@ -50,6 +50,7 @@ Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source
 | `packages/server/src/modules/SaleInvoices/berkaos-invoice.utils.ts` | **New.** `terbilang`, Indonesian number format (127.800,00), customer box fields | Same |
 | `packages/server/src/modules/SaleInvoices/utils.ts` | `transformInvoiceToPdfTemplate` adds Indonesian-formatted amounts, terbilang, customer name/address/phone, `isPaid`, `hasPayment`, line discount column | Same |
 | `packages/server/src/modules/PdfTemplate/queries/GetOrganizationBrandingAttributes.service.ts`, `PdfTemplate/types.ts` | Adds `companyAddressLines`, `companyPhone`, `companyEmail` (= Address 2 when it contains `@`), `companyTaxNumber` | Same |
+| `packages/server/src/modules/Attachments/GetAttachmentPresignedUrl.ts`, `EE/Workspaces/queries/GetWorkspaces.service.ts`, `PdfTemplate/queries/GetOrganizationBrandingAttributes.service.ts` | Presigned file URLs use `S3_PUBLIC_ENDPOINT` (e.g. https://air.12cabang.com; the proxy routes `/bigcapital/` to Garage) so browsers can open logos/attachments; PDF rendering keeps the internal URL (`{ internal: true }`) | Upstream signed with `http://garage:3900`, unreachable from browsers |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)

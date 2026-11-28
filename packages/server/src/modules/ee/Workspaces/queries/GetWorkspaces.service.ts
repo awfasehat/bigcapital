@@ -39,7 +39,20 @@ export class GetWorkspacesService {
       Bucket: config.bucket,
       Key: key,
     });
-    return getSignedUrl(this.s3Client, command, { expiresIn: 300 });
+    // Berkaos: browser-facing URL through the public endpoint (see GetAttachmentPresignedUrl).
+    const publicEndpoint = process.env.S3_PUBLIC_ENDPOINT;
+    const signer = publicEndpoint
+      ? new S3Client({
+          region: config.region,
+          endpoint: publicEndpoint,
+          forcePathStyle: config.forcePathStyle,
+          credentials: {
+            accessKeyId: config.accessKeyId,
+            secretAccessKey: config.secretAccessKey,
+          },
+        })
+      : this.s3Client;
+    return getSignedUrl(signer, command, { expiresIn: 300 });
   }
 
   /**

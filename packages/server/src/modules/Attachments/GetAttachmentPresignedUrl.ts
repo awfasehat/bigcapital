@@ -23,7 +23,8 @@ export class GetAttachmentPresignedUrl {
    * @param {string} key -
    * @returns {string}
    */
-  async getPresignedUrl(key: string) {
+  // Berkaos: `internal` keeps the Docker-internal URL (used by Gotenberg when rendering PDFs).
+  async getPresignedUrl(key: string, opts?: { internal?: boolean }) {
     const foundDocument = await this.documentModel()
       .query()
       .findOne({ key })
@@ -39,7 +40,22 @@ export class GetAttachmentPresignedUrl {
       Key: key,
       ResponseContentDisposition,
     });
-    const signedUrl = await getSignedUrl(this.s3Client, command, {
+    // Berkaos: sign with the public endpoint (S3_PUBLIC_ENDPOINT, e.g. https://air.12cabang.com)
+    // so browsers can open the file; the internal one (http://garage:3900) only works inside Docker.
+    // The proxy routes /<bucket>/ to Garage.
+    const publicEndpoint = process.env.S3_PUBLIC_ENDPOINT;
+    const signer = publicEndpoint && !opts?.internal
+      ? new S3Client({
+          region: config.region,
+          endpoint: publicEndpoint,
+          forcePathStyle: config.forcePathStyle,
+          credentials: {
+            accessKeyId: config.accessKeyId,
+            secretAccessKey: config.secretAccessKey,
+          },
+        })
+      : this.s3Client;
+    const signedUrl = await getSignedUrl(signer, command, {
       expiresIn: 300,
     });
 
