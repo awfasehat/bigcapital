@@ -249,7 +249,6 @@ export function PreferencesGeneralForm({
 
 const CardFooterActions = styled.div`
   --x-color-border: #e0e7ea;
-  --x-color-border: rgba(255, 255, 255, 0.15);
 
   padding-top: 16px;
   border-top: 1px solid var(--x-color-border);
@@ -261,6 +260,10 @@ const CardFooterActions = styled.div`
     + .bp4-button {
       margin-left: 10px;
     }
+  }
+  /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+  .bp4-dark & {
+    --x-color-border: rgba(255, 255, 255, 0.15);
   }
 `;
 

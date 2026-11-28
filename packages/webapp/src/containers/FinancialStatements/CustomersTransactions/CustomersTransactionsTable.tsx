@@ -60,8 +60,6 @@ export function CustomersTransactionsTable({
 const CustomersTransactionsDataTable = styled(DataTable)`
   --color-table-border-left-color: #ececec;
   --color-table-customer-border-color: #ddd;
-  --color-table-border-left-color: var(--color-dark-gray4);
-  --color-table-customer-border-color: var(--color-dark-gray4);
 
   .table {
     .tbody {
@@ -113,5 +111,10 @@ const CustomersTransactionsDataTable = styled(DataTable)`
         }
       }
     }
+  }
+  /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+  .bp4-dark & {
+    --color-table-border-left-color: var(--color-dark-gray4);
+    --color-table-customer-border-color: var(--color-dark-gray4);
   }
 `;

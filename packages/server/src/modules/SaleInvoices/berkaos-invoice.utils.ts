@@ -50,12 +50,12 @@ export function formatIdr(value: number | null | undefined): string {
   return `${n < 0 ? '-' : ''}${withDots},${dec}`;
 }
 
-/** 2 -> "2", 2.5 -> "2,5" */
+/** 2 -> "2", 1000 -> "1.000", 2.5 -> "2,5" */
 export function formatQty(value: number | null | undefined): string {
   const n = Number(value || 0);
-  return Number.isInteger(n)
-    ? String(n)
-    : String(n).replace('.', ',');
+  const [int, dec] = String(Math.abs(n)).split('.');
+  const withDots = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${n < 0 ? '-' : ''}${withDots}${dec ? ',' + dec : ''}`;
 }
 
 /** Customer fields for the PELANGGAN box. */

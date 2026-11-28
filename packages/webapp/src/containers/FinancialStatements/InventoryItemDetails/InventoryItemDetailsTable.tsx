@@ -57,12 +57,18 @@ export function InventoryItemDetailsTable({
 }
 
 const InventoryItemDetailsDataTable = styled(ReportDataTable)`
-  --color-table-text: var(--color-light-gray1);
-  --color-table-total-text: var(--color-light-gray4);
+  /* Berkaos: light values restored; upstream kept only the dark ones. */
+  --color-table-text: #252a31;
+  --color-table-total-text: #000;
   --color-table-border: #ececec;
-  --color-report-table-border: var(--color-dark-gray4);
+  --color-report-table-border: #ececec;
   --color-table-total-border: #ddd;
-  --color-table-total-border: var(--color-dark-gray4);
+
+  .bp4-dark & {
+    --color-table-text: var(--color-light-gray1);
+    --color-table-total-text: var(--color-light-gray4);
+    --color-report-table-border: var(--color-dark-gray4);
+  }
 
   .table {
     .tbody {
@@ -114,5 +120,9 @@ const InventoryItemDetailsDataTable = styled(ReportDataTable)`
         }
       }
     }
+  }
+  /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+  .bp4-dark & {
+    --color-table-total-border: var(--color-dark-gray4);
   }
 `;

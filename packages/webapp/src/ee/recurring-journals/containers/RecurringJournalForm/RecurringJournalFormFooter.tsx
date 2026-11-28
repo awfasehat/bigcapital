@@ -88,8 +88,11 @@ const AutoPublishFormGroup = styled(FFormGroup)`
 
 const RecurringJournalTotalLines = styled(TotalLines)`
   --x-color-text: #555;
-  --x-color-text: var(--color-light-gray4);
 
   width: 100%;
   color: var(--x-color-text);
+  /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+  .bp4-dark & {
+    --x-color-text: var(--color-light-gray4);
+  }
 `;

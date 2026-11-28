@@ -4,9 +4,12 @@
   --color-import-dropzone-subtitle-text: #8F99A8;
   --color-import-dropzone-hint-text: #8F99A8;
 
-  --color-import-dropzone-title-text: var(--color-light-gray2);
-  --color-import-dropzone-subtitle-text: var(--color-light-gray1);
-  --color-import-dropzone-hint-text: rgba(255, 255, 255, 0.4);
+  /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+  :global(.bp4-dark) & {
+    --color-import-dropzone-title-text: var(--color-light-gray2);
+    --color-import-dropzone-subtitle-text: var(--color-light-gray1);
+    --color-import-dropzone-hint-text: rgba(255, 255, 255, 0.4);
+  }
 }
 
 .title{

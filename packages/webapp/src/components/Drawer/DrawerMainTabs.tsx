@@ -28,9 +28,6 @@ const DrawerMainTabsRoot = styled.div`
     --x-tab-list-border: #e1e2e8;
     --x-tab-item-text: #7f8596;
 
-    --x-tab-list-background: transparent;
-    --x-tab-list-border: rgba(255, 255, 255, 0.2);
-    --x-tab-item-text: var(--color-light-gray1);
 
     --x-tab-item-height: 36px;
 
@@ -68,6 +65,12 @@ const DrawerMainTabsRoot = styled.div`
       .card {
         margin: 15px;
       }
+    }
+    /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+    .bp4-dark & {
+      --x-tab-list-background: transparent;
+      --x-tab-list-border: rgba(255, 255, 255, 0.2);
+      --x-tab-item-text: var(--color-light-gray1);
     }
   }
 `;

@@ -2,8 +2,6 @@
   --color-dropzone-background: #fff;
   --color-dropzone-border: #c5cbd3;
 
-  --color-dropzone-background: rgba(255, 255, 255, 0.05);
-  --color-dropzone-border: rgba(255, 255, 255, 0.1);
 
   padding: 20px;
   border-radius: 6px;
@@ -25,5 +23,10 @@
   &.dropzoneReject {
     border-color: #AC2F33;
     background: rgba(172, 47, 51, 0.05)
+  }
+  /* Berkaos: dark-only values (upstream lost the .bp4-dark wrapper) */
+  :global(.bp4-dark) & {
+    --color-dropzone-background: rgba(255, 255, 255, 0.05);
+    --color-dropzone-border: rgba(255, 255, 255, 0.1);
   }
 }

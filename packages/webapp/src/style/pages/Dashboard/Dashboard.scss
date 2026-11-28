@@ -240,7 +240,7 @@ $dashboard-views-bar-height: 44px;
           &,
           &.bp4-active,
           &:active {
-            background: var(--color-dark-gray1);
+            background: #e3effd; // Berkaos: light value (upstream had the dark one)
           }
           .bp4-dark & {
             background: rgba(52, 152, 219, 0.1);

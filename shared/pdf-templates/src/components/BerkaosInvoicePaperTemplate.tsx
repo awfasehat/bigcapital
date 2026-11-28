@@ -154,7 +154,7 @@ export function BerkaosInvoicePaperTemplate(
           {companyName}
         </div>
         {showCompanyLogo && companyLogoUri ? (
-          <img src={companyLogoUri} alt="" style={{ height: 80, maxWidth: 260, objectFit: 'contain' }} />
+          <img src={companyLogoUri} alt="" style={{ height: 60, maxWidth: 200, objectFit: 'contain' }} />
         ) : null}
       </div>
 
