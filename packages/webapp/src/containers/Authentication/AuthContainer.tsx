@@ -28,7 +28,9 @@ const AuthInsider = styled.div`
   padding-top: 80px;
 `;
 
+// Berkaos: the logo <img> is display:block, so center it with flex.
 const AuthLogo = styled.div`
-  text-align: center;
+  display: flex;
+  justify-content: center;
   margin-bottom: 40px;
 `;

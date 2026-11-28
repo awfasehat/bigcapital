@@ -4,7 +4,7 @@ Fork: `awfasehat/bigcapital`, branch `berkaos-theme`, based on upstream tag **v0
 Project plan: `awfasehat/finance-berkaos` → `BIGCAPITAL-BERKAOS.md`. Design tokens: `BERKAOS-DESIGN-TOKENS.md` there.
 
 Rule (revised 27 Nov 2026 by the owner): UI components may be changed so the app looks like the Berkaos Super App. **No changes to app logic, API or database.** Every changed file is listed below and must be checked by hand on each upstream merge.
-Copyright and license notices from upstream (AGPL-3.0) are kept, including the "Bigcapital" copyright line on the auth pages.
+Copyright and license notices from upstream (AGPL-3.0) are kept (LICENSE, source headers; the fork stays public). The Bigcapital logo footer on the auth pages was removed on 28 Nov 2026 at the owner's request (it is a logo, not a license notice).
 
 ## Files changed
 
@@ -21,6 +21,7 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/src/containers/Dashboard/Sidebar/SidebarMenu.tsx` | **Rewritten renderer**: icon tile + title + description, groups always open (owner's choice), icon-only when collapsed, active state from the current route. Menu data/permissions/click actions still come from upstream `useMainSidebarMenu` | Super App look |
 | `packages/webapp/src/containers/Dashboard/Sidebar/BerkaosIcons.tsx` | **New.** Outline SVG icons (Super App style) | Super App look |
 | `packages/webapp/src/containers/Dashboard/Sidebar/interfaces.ts`, `src/constants/sidebarMenu.tsx` | Optional `icon`, `desc`, `groupKey` fields on menu items; values added to the main items/groups | Icons + descriptions + group ids |
+| `packages/webapp/src/containers/Authentication/AuthInsider.tsx`, `Authentication.tsx`, `AuthContainer.tsx` | Bigcapital logo footer hidden (`copyright` default `false`); Berkaos logo centered (flex, the `<img>` is `display:block`) | Owner: logo in the middle, no Bigcapital logo |
 | `packages/webapp/src/components/Dashboard/DashboardSplitePane.tsx` | Sidebar 260px default (240-320), 74px when collapsed, new localStorage key `berkaos-dashboard-size` | Room for descriptions, Super App collapsed width |
 | `packages/webapp/index.html` (body), `public/preload-theme.js` | Removed the hardcoded `bp4-dark` body class; light mode by default, dark only if `localStorage.theme === 'dark'` | Upstream v0.25.48 always started in dark mode, which hid the Berkaos (light) theme |
 | `packages/webapp/src/constants/app.tsx` | `app_name` → "Berkaos Finance" | Browser tab title suffix |
