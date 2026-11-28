@@ -1,0 +1,14 @@
+{
+  "customer_name": "Nama Pelanggan",
+  "vendor_name": "Nama Supplier",
+  "account_name": "Nama Akun",
+  "reference_type": "Tipe referensi",
+  "transaction_type": "Tipe transaksi",
+  "credit": "Kredit",
+  "debit": "Debit",
+  "running_balance": "Saldo berjalan",
+  "customers_sheet_name": "Transaksi per Pelanggan",
+  "vendors_sheet_name": "Transaksi per Supplier",
+  "opening_balance": "Saldo awal",
+  "closing_balance": "Saldo Akhir"
+}

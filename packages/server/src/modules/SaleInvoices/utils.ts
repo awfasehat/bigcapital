@@ -46,8 +46,8 @@ export const transformInvoiceToPdfTemplate = (
     })),
     discount: invoice.discountAmountFormatted,
     discountLabel: invoice.discountPercentageFormatted
-      ? `Discount [${invoice.discountPercentageFormatted}]`
-      : 'Discount',
+      ? `Diskon [${invoice.discountPercentageFormatted}]`
+      : 'Diskon',
     customerAddress: contactAddressTextFormat(invoice.customer),
   };
 };

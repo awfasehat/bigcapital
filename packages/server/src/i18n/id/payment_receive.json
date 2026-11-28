@@ -1,0 +1,19 @@
+{
+  "field.customer": "Pelanggan",
+  "field.payment_date": "Tanggal Bayar",
+  "field.amount": "Jumlah",
+  "field.reference_no": "No. Referensi",
+  "field.deposit_account": "Akun setor",
+  "field.payment_receive_no": "No. Pembayaran",
+  "field.statement": "Keterangan",
+  "field.entries": "Rincian",
+  "field.exchange_rate": "Kurs",
+  "field.invoice": "Tagihan",
+  "field.entries.payment_amount": "Jumlah Bayar",
+  "field.created_at": "Dibuat",
+  "field.payment_no_hint": "Nomor pembayaran harus unik.",
+  "field.invoice_hint": "Cocok dengan nomor tagihan.",
+  "mail.total": "Total",
+  "mail.subtotal": "Subtotal",
+  "mail.payment_number": "Pembayaran # {paymentNumber}"
+}

@@ -1,0 +1,15 @@
+{
+  "conditions.and": "Dan",
+  "conditions.or": "ATAU",
+  "conditions.field.amount": "Jumlah",
+  "conditions.field.description": "Deskripsi",
+  "conditions.field.payee": "Penerima",
+  "conditions.comparator.contains": "mengandung",
+  "conditions.comparator.equals": "Sama dengan",
+  "conditions.comparator.equal": "sama dengan",
+  "conditions.comparator.not_contains": "tidak mengandung",
+  "conditions.comparator.bigger": "Lebih besar dari",
+  "conditions.comparator.bigger_or_equal": "lebih besar atau sama dengan",
+  "conditions.comparator.smaller": "Lebih kecil dari",
+  "conditions.comparator.smaller_or_equal": "lebih kecil atau sama dengan"
+}

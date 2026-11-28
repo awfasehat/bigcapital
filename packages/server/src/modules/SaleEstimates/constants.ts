@@ -190,12 +190,12 @@ export const defaultEstimatePdfBrandingAttributes = {
   companyAddress: '',
   showCustomerAddress: true,
   showCompanyAddress: true,
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineQuantityLabel: 'Qty',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineQuantityLabel: 'Kuantitas',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   total: '$1000.00',
@@ -209,12 +209,12 @@ export const defaultEstimatePdfBrandingAttributes = {
   showCustomerNote: true,
   customerNote:
     'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-  customerNoteLabel: 'Customer Note',
+  customerNoteLabel: 'Catatan',
 
   showTermsConditions: true,
   termsConditions:
     'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
 
   lines: [
     {
@@ -226,14 +226,14 @@ export const defaultEstimatePdfBrandingAttributes = {
     },
   ],
   showEstimateNumber: true,
-  estimateNumberLabel: 'Estimate Number',
+  estimateNumberLabel: 'No. Penawaran',
   estimateNumebr: '346D3D40-0001',
 
   estimateDate: 'September 3, 2024',
   showEstimateDate: true,
-  estimateDateLabel: 'Estimate Date',
+  estimateDateLabel: 'Tanggal Penawaran',
 
-  expirationDateLabel: 'Expiration Date',
+  expirationDateLabel: 'Berlaku Sampai',
   showExpirationDate: true,
   expirationDate: 'September 3, 2024',
 };

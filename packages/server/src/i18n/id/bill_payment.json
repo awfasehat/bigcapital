@@ -1,0 +1,19 @@
+{
+  "field.vendor": "Supplier",
+  "field.payment_date": "Tanggal Bayar",
+  "field.payment_number": "No. Pembayaran",
+  "field.payment_account": "Akun pembayaran",
+  "field.exchange_rate": "Kurs",
+  "field.note": "Catatan",
+  "field.reference": "Referensi",
+  "field.entries": "Rincian",
+  "field.entries.bill": "Tagihan Pembelian",
+  "field.entries.payment_amount": "Jumlah Bayar",
+  "field.amount": "Jumlah",
+  "field.due_amount": "Sisa Tagihan",
+  "field.reference_no": "No. Referensi",
+  "field.description": "Deskripsi",
+  "field.created_at": "Dibuat",
+  "field.payment_number_hint": "Nomor pembayaran harus unik.",
+  "field.bill_hint": "Cocok dengan nomor tagihan pembelian."
+}

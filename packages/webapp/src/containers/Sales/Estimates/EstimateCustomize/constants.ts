@@ -12,24 +12,24 @@ export const initialValues = {
 
   // Top details.
   showEstimateNumber: true,
-  estimateNumberLabel: 'Estimate number',
+  estimateNumberLabel: 'No. Penawaran',
 
-  estimateDateLabel: 'Date of Issue',
+  estimateDateLabel: 'Tanggal',
   showEstimateDate: true,
 
   showExpirationDate: true,
-  expirationDateLabel: 'Expiration Date',
+  expirationDateLabel: 'Berlaku Sampai',
 
   // Customer address
   showCustomerAddress: true,
 
   // Company address
   showCompanyAddress: true,
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   // Totals
@@ -41,11 +41,11 @@ export const initialValues = {
 
   // Statements
   showCustomerNote: true,
-  customerNoteLabel: 'Customer Note',
+  customerNoteLabel: 'Catatan',
 
   // Terms & Conditions
   showTermsConditions: true,
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
 };
 
 export const fieldsGroups = [

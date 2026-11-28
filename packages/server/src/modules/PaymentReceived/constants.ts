@@ -67,7 +67,7 @@ export const defaultPaymentReceivedPdfTemplateAttributes = {
   // # Company address
   showCompanyAddress: true,
   companyAddress: '',
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Total
   total: '$1000.00',
@@ -88,11 +88,11 @@ export const defaultPaymentReceivedPdfTemplateAttributes = {
   ],
   // Payment received number
   showPaymentReceivedNumber: true,
-  paymentReceivedNumberLabel: 'Payment Number',
+  paymentReceivedNumberLabel: 'No. Pembayaran',
   paymentReceivedNumebr: '346D3D40-0001',
 
   // Payment date.
   paymentReceivedDate: 'September 3, 2024',
   showPaymentReceivedDate: true,
-  paymentReceivedDateLabel: 'Payment Date',
+  paymentReceivedDateLabel: 'Tanggal Pembayaran',
 };

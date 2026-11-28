@@ -12,22 +12,22 @@ export const initialValues = {
 
   // Receipt Number
   showReceiptNumber: true,
-  receiptNumberLabel: 'Receipt number',
+  receiptNumberLabel: 'No. Penjualan Tunai',
 
   // Receipt Date
   showReceiptDate: true,
-  receiptDateLabel: 'Date of Issue',
+  receiptDateLabel: 'Tanggal',
 
   // Customer address
   showCustomerAddress: true,
 
   // Company address
   showCompanyAddress: true,
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   // Subtotal
@@ -39,11 +39,11 @@ export const initialValues = {
   totalLabel: 'Total',
 
   // Terms & Conditions
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
   showTermsConditions: true,
 
   // Customer Note
-  customerNoteLabel: 'Customer Note',
+  customerNoteLabel: 'Catatan',
   showCustomerNote: true,
 };
 

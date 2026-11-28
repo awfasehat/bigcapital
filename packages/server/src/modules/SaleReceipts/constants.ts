@@ -86,12 +86,12 @@ export const defaultSaleReceiptBrandingAttributes = {
   // # Company address
   showCompanyAddress: true,
   companyAddress: '',
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineQuantityLabel: 'Qty',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineQuantityLabel: 'Kuantitas',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   // # Total
@@ -106,12 +106,12 @@ export const defaultSaleReceiptBrandingAttributes = {
   showCustomerNote: true,
   customerNote:
     'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-  customerNoteLabel: 'Customer Note',
+  customerNoteLabel: 'Catatan',
 
   showTermsConditions: true,
   termsConditions:
     'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
 
   lines: [
     {
@@ -123,10 +123,10 @@ export const defaultSaleReceiptBrandingAttributes = {
     },
   ],
   showReceiptNumber: true,
-  receiptNumberLabel: 'Receipt Number',
+  receiptNumberLabel: 'No. Penjualan Tunai',
   receiptNumebr: '346D3D40-0001',
 
   receiptDate: 'September 3, 2024',
   showReceiptDate: true,
-  receiptDateLabel: 'Receipt Date',
+  receiptDateLabel: 'Tanggal Transaksi',
 };

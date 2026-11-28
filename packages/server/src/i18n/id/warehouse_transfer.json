@@ -1,0 +1,6 @@
+{
+  "field.date": "Tanggal Transfer",
+  "field.transaction_number": "No. Transaksi",
+  "field.status": "Status",
+  "field.created_at": "Dibuat"
+}

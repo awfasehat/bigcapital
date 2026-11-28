@@ -13,11 +13,11 @@ export const initialValues = {
   // Address
   showCustomerAddress: true,
   showCompanyAddress: true,
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   // Total
@@ -30,18 +30,18 @@ export const initialValues = {
 
   // Customer Note.
   showCustomerNote: true,
-  customerNoteLabel: 'Customer Note',
+  customerNoteLabel: 'Catatan',
 
   // Terms & Conditions
   showTermsConditions: true,
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
 
   // Date issue.
-  creditNoteDateLabel: 'Issue of Date',
+  creditNoteDateLabel: 'Tanggal',
   showCreditNoteDate: true,
 
   // Credit Number.
-  creditNoteNumberLabel: 'Credit Note #',
+  creditNoteNumberLabel: 'No. Nota Kredit',
   showCreditNoteNumber: true,
 };
 

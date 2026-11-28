@@ -1,0 +1,12 @@
+{
+  "previoud_period_date": "{date} (PS)",
+  "previous_period_percentage": "% Perubahan (PS)",
+  "previous_period_change": "Perubahan (PS)",
+  "previous_year_date": "{date} (TS)",
+  "previous_year_change": "Perubahan (TS)",
+  "previous_year_percentage": "% Perubahan (TS)",
+  "from_date": "Dari",
+  "to_date": "Sampai",
+  "as_date": "Per",
+  "total_row": "Total {value}"
+}

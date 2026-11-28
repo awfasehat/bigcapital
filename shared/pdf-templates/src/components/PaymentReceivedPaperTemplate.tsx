@@ -73,7 +73,7 @@ export function PaymentReceivedPaperTemplate({
   showCompanyAddress = true,
   companyAddress = DefaultPdfTemplateAddressBilledFrom,
 
-  billedToLabel = 'Billed To',
+  billedToLabel = 'Ditagihkan Kepada',
 
   total = '$1000.00',
   totalLabel = 'Total',
@@ -91,12 +91,12 @@ export function PaymentReceivedPaperTemplate({
     },
   ],
   showPaymentReceivedNumber = true,
-  paymentReceivedNumberLabel = 'Payment Number',
+  paymentReceivedNumberLabel = 'No. Pembayaran',
   paymentReceivedNumebr = '346D3D40-0001',
 
   paymentReceivedDate = 'September 3, 2024',
   showPaymentReceivedDate = true,
-  paymentReceivedDateLabel = 'Payment Date',
+  paymentReceivedDateLabel = 'Tanggal Pembayaran',
   ...props
 }: PaymentReceivedPaperTemplateProps) {
   return (
@@ -108,7 +108,7 @@ export function PaymentReceivedPaperTemplate({
       <Stack spacing={24}>
         <Group align={'start'} spacing={10}>
           <Stack flex={1}>
-            <PaperTemplate.BigTitle title={'Payment'} />
+            <PaperTemplate.BigTitle title={'Pembayaran'} />
 
             <PaperTemplate.TermsList>
               {showPaymentReceivedNumber && (
@@ -148,13 +148,13 @@ export function PaymentReceivedPaperTemplate({
         <Stack spacing={0}>
           <PaperTemplate.Table
             columns={[
-              { label: 'Invoice #', accessor: 'invoiceNumber' },
+              { label: 'No. Tagihan', accessor: 'invoiceNumber' },
               {
-                label: 'Invoice Amount',
+                label: 'Jumlah Tagihan',
                 accessor: 'invoiceAmount',
                 align: 'right',
               },
-              { label: 'Paid Amount', accessor: 'paidAmount', align: 'right' },
+              { label: 'Jumlah Dibayar', accessor: 'paidAmount', align: 'right' },
             ]}
             data={lines}
           />

@@ -113,7 +113,7 @@ export function EstimatePaperTemplate({
   // # Customer address
   customerAddress = DefaultPdfTemplateAddressBilledTo,
   showCustomerAddress = true,
-  billedToLabel = 'Billed To',
+  billedToLabel = 'Ditagihkan Kepada',
 
   // # Total
   total = '$1000.00',
@@ -122,7 +122,7 @@ export function EstimatePaperTemplate({
 
   // # Discount
   discount = '0.00',
-  discountLabel = 'Discount',
+  discountLabel = 'Diskon',
   showDiscount = true,
 
   // # Subtotal
@@ -133,17 +133,17 @@ export function EstimatePaperTemplate({
   // # Adjustment
   adjustment = '',
   showAdjustment = true,
-  adjustmentLabel = 'Adjustment',
+  adjustmentLabel = 'Penyesuaian',
 
   // # Customer Note
   showCustomerNote = true,
   customerNote = DefaultPdfTemplateStatement,
-  customerNoteLabel = 'Customer Note',
+  customerNoteLabel = 'Catatan',
 
   // # Terms & Conditions
   showTermsConditions = true,
   termsConditions = DefaultPdfTemplateTerms,
-  termsConditionsLabel = 'Terms & Conditions',
+  termsConditionsLabel = 'Syarat & Ketentuan',
 
   lines = [
     {
@@ -157,27 +157,27 @@ export function EstimatePaperTemplate({
 
   // Estimate number
   showEstimateNumber = true,
-  estimateNumberLabel = 'Estimate Number',
+  estimateNumberLabel = 'No. Penawaran',
   estimateNumebr = '346D3D40-0001',
 
   // Estimate date
   estimateDate = 'September 3, 2024',
   showEstimateDate = true,
-  estimateDateLabel = 'Estimate Date',
+  estimateDateLabel = 'Tanggal Penawaran',
 
   // Expiration date
-  expirationDateLabel = 'Expiration Date',
+  expirationDateLabel = 'Berlaku Sampai',
   showExpirationDate = true,
   expirationDate = 'September 3, 2024',
 
   // Entries
-  lineItemLabel = 'Item',
-  lineQuantityLabel = 'Qty',
-  lineRateLabel = 'Rate',
+  lineItemLabel = 'Produk',
+  lineQuantityLabel = 'Kuantitas',
+  lineRateLabel = 'Harga',
   lineTotalLabel = 'Total',
 
   // # Line Discount
-  lineDiscountLabel = 'Discount',
+  lineDiscountLabel = 'Diskon',
   showLineDiscount = false,
   ...props
 }: EstimatePaperTemplateProps) {
@@ -190,7 +190,7 @@ export function EstimatePaperTemplate({
       <Stack spacing={24}>
         <Group align={'start'} spacing={10}>
           <Stack flex={1}>
-            <PaperTemplate.BigTitle title={'Estimate'} />
+            <PaperTemplate.BigTitle title={'Penawaran'} />
 
             <PaperTemplate.TermsList>
               {showEstimateNumber && (

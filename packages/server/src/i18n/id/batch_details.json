@@ -1,0 +1,16 @@
+{
+  "sheet_name": "Laporan Detail Batch",
+  "item_name": "Nama Produk",
+  "batch_number": "Nomor Batch",
+  "batch_ref": "Ref. Batch",
+  "batch_status": "Status Batch",
+  "manufactured_date": "Tanggal Produksi",
+  "expiry_date": "Tanggal Kedaluwarsa",
+  "quantity_in": "Jumlah masuk",
+  "quantity_out": "Jumlah keluar",
+  "quantity_on_hand": "Stok tersedia",
+  "status_active": "Aktif",
+  "status_expiring_soon": "Segera Kedaluwarsa",
+  "status_expired": "Kedaluwarsa",
+  "status_depleted": "Habis"
+}

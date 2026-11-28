@@ -1,0 +1,8 @@
+{
+  "status.canceled": "Dibatalkan",
+  "status.active": "Aktif",
+  "status.inactive": "Nonaktif",
+  "status.expired": "Kedaluwarsa",
+  "status.on_trial": "Masa Uji Coba",
+  "status.past_due": "Lewat Jatuh Tempo"
+}

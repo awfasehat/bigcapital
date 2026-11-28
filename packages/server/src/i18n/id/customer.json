@@ -1,0 +1,15 @@
+{
+  "type.business": "Bisnis",
+  "type.individual": "Perorangan",
+  "field.first_name": "Nama Depan",
+  "field.last_name": "Nama Belakang",
+  "field.display_name": "Nama tampilan",
+  "field.email": "Email",
+  "field.work_phone": "Telepon Kantor",
+  "field.personal_phone": "Telepon Pribadi",
+  "field.company_name": "Nama Perusahaan",
+  "field.website": "Situs Web",
+  "field.opening_balance": "Saldo awal",
+  "field.opening_balance_at": "Saldo awal per",
+  "field.currency": "Mata Uang"
+}

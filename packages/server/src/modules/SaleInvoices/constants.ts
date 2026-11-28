@@ -173,14 +173,14 @@ export const defaultInvoicePdfTemplateAttributes = {
   companyLogoKey: '',
   companyLogoUri: '',
 
-  dueDateLabel: 'Date due',
+  dueDateLabel: 'Jatuh Tempo',
   showDueDate: true,
 
-  dateIssueLabel: 'Date of issue',
+  dateIssueLabel: 'Tanggal',
   showDateIssue: true,
 
   // # Invoice number,
-  invoiceNumberLabel: 'Invoice number',
+  invoiceNumberLabel: 'No. Tagihan',
   showInvoiceNumber: true,
 
   // # Customer address
@@ -190,19 +190,19 @@ export const defaultInvoicePdfTemplateAttributes = {
   // # Company address
   showCompanyAddress: true,
   companyAddress: '',
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineQuantityLabel: 'Qty',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineQuantityLabel: 'Kuantitas',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   totalLabel: 'Total',
   subtotalLabel: 'Subtotal',
-  discountLabel: 'Discount',
-  paymentMadeLabel: 'Payment Made',
-  dueAmountLabel: 'Balance Due',
+  discountLabel: 'Diskon',
+  paymentMadeLabel: 'Sudah Dibayar',
+  dueAmountLabel: 'Sisa Tagihan',
 
   // Totals
   showTotal: true,
@@ -215,7 +215,7 @@ export const defaultInvoicePdfTemplateAttributes = {
   discount: '0.00',
 
   // Footer paragraphs.
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
   showTermsConditions: true,
 
   lines: [
@@ -233,6 +233,6 @@ export const defaultInvoicePdfTemplateAttributes = {
   ],
 
   // # Statement
-  statementLabel: 'Statement',
+  statementLabel: 'Keterangan',
   showStatement: true,
 };

@@ -1,0 +1,21 @@
+{
+  "field.profile_name": "Nama Profil",
+  "field.reference": "Referensi",
+  "field.frequency": "Frekuensi",
+  "field.frequency.day": "Hari",
+  "field.frequency.week": "Minggu",
+  "field.frequency.month": "Bulan",
+  "field.frequency.year": "Tahun",
+  "field.repeat_interval": "Ulangi Setiap",
+  "field.start_date": "Tanggal mulai",
+  "field.end_date": "Tanggal akhir",
+  "field.max_occurrences": "Maksimal Kali",
+  "field.next_journal_date": "Jurnal Berikutnya",
+  "field.last_journal_date": "Jurnal Terakhir",
+  "field.status": "Status",
+  "field.status.active": "Aktif",
+  "field.status.paused": "Dijeda",
+  "field.status.completed": "Selesai",
+  "field.created_at": "Dibuat",
+  "field.amount": "Jumlah"
+}

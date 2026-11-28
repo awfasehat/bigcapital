@@ -1,0 +1,18 @@
+{
+  "field.payment_date": "Tanggal Bayar",
+  "field.payment_account": "Akun pembayaran",
+  "field.amount": "Jumlah",
+  "field.currency_code": "Mata Uang",
+  "field.exchange_rate": "Kurs",
+  "field.reference_no": "No. Referensi",
+  "field.description": "Deskripsi",
+  "field.line_description": "Keterangan Baris",
+  "field.published": "Diterbitkan",
+  "field.categories": "Kategori",
+  "field.expense_account": "Akun Biaya",
+  "field.publish": "Terbitkan",
+  "field.status": "Status",
+  "field.status.draft": "Draf",
+  "field.status.published": "Diterbitkan",
+  "field.created_at": "Dibuat"
+}

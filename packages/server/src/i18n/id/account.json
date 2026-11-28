@@ -1,0 +1,21 @@
+{
+  "field.name": "Nama Akun",
+  "field.description": "Deskripsi",
+  "field.slug": "Slug akun",
+  "field.code": "Kode Akun",
+  "field.code_hint": "Nomor unik untuk mengenali akun.",
+  "field.root_type": "Tipe induk",
+  "field.normal": "Saldo normal akun",
+  "field.normal.credit": "Kredit",
+  "field.normal.debit": "Debit",
+  "field.type": "Tipe",
+  "field.active": "Aktif",
+  "field.currency": "Mata Uang",
+  "field.balance": "Saldo",
+  "field.bank_balance": "Saldo Bank",
+  "field.parent_account": "Akun Induk",
+  "field.created_at": "Dibuat",
+  "field.account_hint": "Cocok dengan nama atau kode akun.",
+  "accounts_receivable.currency": "Piutang Usaha ({currency})",
+  "accounts_payable.currency": "Hutang Usaha ({currency})"
+}

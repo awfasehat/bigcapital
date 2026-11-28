@@ -132,16 +132,16 @@ export function InvoicePaperTemplate({
 
   // # Due date
   dueDate = 'September 3, 2024',
-  dueDateLabel = 'Date due',
+  dueDateLabel = 'Jatuh Tempo',
   showDueDate = true,
 
   // # Issue date.
   dateIssue = 'September 3, 2024',
-  dateIssueLabel = 'Date of issue',
+  dateIssueLabel = 'Tanggal',
   showDateIssue = true,
 
   // Invoice #,
-  invoiceNumberLabel = 'Invoice number',
+  invoiceNumberLabel = 'No. Tagihan',
   invoiceNumber = '346D3D40-0001',
   showInvoiceNumber = true,
 
@@ -152,23 +152,23 @@ export function InvoicePaperTemplate({
   showCompanyAddress = true,
   companyAddress = DefaultPdfTemplateAddressBilledFrom,
 
-  billedToLabel = 'Billed To',
+  billedToLabel = 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel = 'Item',
-  lineQuantityLabel = 'Qty',
-  lineRateLabel = 'Rate',
+  lineItemLabel = 'Produk',
+  lineQuantityLabel = 'Kuantitas',
+  lineRateLabel = 'Harga',
   lineTotalLabel = 'Total',
 
   totalLabel = 'Total',
   subtotalLabel = 'Subtotal',
-  discountLabel = 'Discount',
-  adjustmentLabel = 'Adjustment',
-  paymentMadeLabel = 'Payment Made',
-  dueAmountLabel = 'Balance Due',
+  discountLabel = 'Diskon',
+  adjustmentLabel = 'Penyesuaian',
+  paymentMadeLabel = 'Sudah Dibayar',
+  dueAmountLabel = 'Sisa Tagihan',
 
   // # Line Discount
-  lineDiscountLabel = 'Discount',
+  lineDiscountLabel = 'Diskon',
   showLineDiscount = false,
 
   // Totals
@@ -189,7 +189,7 @@ export function InvoicePaperTemplate({
   dueAmount = '$562.75',
 
   // Footer paragraphs.
-  termsConditionsLabel = 'Terms & Conditions',
+  termsConditionsLabel = 'Syarat & Ketentuan',
   showTermsConditions = true,
   termsConditions = DefaultPdfTemplateTerms,
 
@@ -208,7 +208,7 @@ export function InvoicePaperTemplate({
   ],
 
   // # Statement
-  statementLabel = 'Statement',
+  statementLabel = 'Keterangan',
   showStatement = true,
   statement = DefaultPdfTemplateStatement,
   ...props
@@ -222,7 +222,7 @@ export function InvoicePaperTemplate({
       <Stack spacing={24}>
         <Group align="start" spacing={10}>
           <Stack flex={1}>
-            <PaperTemplate.BigTitle title={'Invoice'} />
+            <PaperTemplate.BigTitle title={'Tagihan'} />
 
             <PaperTemplate.TermsList>
               {showInvoiceNumber && (

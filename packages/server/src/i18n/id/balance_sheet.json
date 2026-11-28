@@ -1,0 +1,22 @@
+{
+  "sheet_name": "Neraca",
+  "assets": "Aset",
+  "current_asset": "Aset Lancar",
+  "cash_and_cash_equivalents": "Kas dan setara kas",
+  "accounts_receivable": "Piutang Usaha",
+  "inventory": "Persediaan",
+  "other_current_assets": "Aset lancar lainnya",
+  "fixed_asset": "Aset Tetap",
+  "non_current_assets": "Aset Tidak Lancar",
+  "liabilities_and_equity": "Liabilitas dan Ekuitas",
+  "liabilities": "Liabilitas",
+  "current_liabilities": "Liabilitas Jangka Pendek",
+  "long_term_liabilities": "Liabilitas Jangka Panjang",
+  "non_current_liabilities": "Liabilitas Tidak Lancar",
+  "equity": "Ekuitas",
+  "net_income": "Laba Bersih",
+  "account_name": "Nama Akun",
+  "total": "Total",
+  "percentage_of_column": "% Kolom",
+  "percentage_of_row": "% Baris"
+}

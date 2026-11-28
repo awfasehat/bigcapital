@@ -1,0 +1,6 @@
+{
+  "admin.name": "Admin",
+  "admin.desc": "Akses penuh ke semua modul.",
+  "staff.name": "Staf",
+  "staff.desc": "Akses ke semua modul kecuali laporan, pengaturan, dan akuntan."
+}

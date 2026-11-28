@@ -1,0 +1,12 @@
+{
+  "field.date": "Tanggal",
+  "field.journal_number": "No. Jurnal",
+  "field.reference": "No. Referensi",
+  "field.journal_type": "Tipe Jurnal",
+  "field.amount": "Jumlah",
+  "field.description": "Deskripsi",
+  "field.currency": "Mata Uang",
+  "field.exchange_rate": "Kurs",
+  "field.status": "Status",
+  "field.created_at": "Dibuat"
+}

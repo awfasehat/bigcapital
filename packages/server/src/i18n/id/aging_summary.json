@@ -1,0 +1,9 @@
+{
+  "ar_sheet_name": "Ringkasan Umur Piutang",
+  "ap_sheet_name": "Ringkasan Umur Hutang",
+  "customer_name": "Nama Pelanggan",
+  "vendor_name": "Nama Supplier",
+  "current": "Belum jatuh tempo",
+  "total": "Total",
+  "and_over": "ke atas"
+}

@@ -1,0 +1,7 @@
+{
+  "customer_sheet_name": "Ringkasan Saldo Pelanggan",
+  "vendor_sheet_name": "Ringkasan Saldo Supplier",
+  "account_name": "Nama Akun",
+  "total": "Total",
+  "percentage_column": "% Kolom"
+}

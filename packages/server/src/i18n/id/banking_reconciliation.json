@@ -1,0 +1,4 @@
+{
+  "BANK_RECONCILIATION_ACCOUNT_INVALID": "Rekonsiliasi hanya tersedia untuk akun bank.",
+  "BANK_RECONCILIATION_FOREIGN_CURRENCY_NOT_SUPPORTED": "Rekonsiliasi belum mendukung akun mata uang asing."
+}

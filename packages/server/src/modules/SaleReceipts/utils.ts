@@ -20,8 +20,8 @@ export const transformReceiptToBrandingTemplateAttributes = (
     adjustment: saleReceipt.adjustmentFormatted,
     discount: saleReceipt.discountAmountFormatted,
     discountLabel: saleReceipt.discountPercentageFormatted
-      ? `Discount [${saleReceipt.discountPercentageFormatted}]`
-      : 'Discount',
+      ? `Diskon [${saleReceipt.discountPercentageFormatted}]`
+      : 'Diskon',
     customerAddress: contactAddressTextFormat(saleReceipt.customer),
   };
 };

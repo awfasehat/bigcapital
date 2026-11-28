@@ -112,7 +112,7 @@ export function ReceiptPaperTemplate({
   showCompanyAddress = true,
   companyAddress = DefaultPdfTemplateAddressBilledFrom,
 
-  billedToLabel = 'Billed To',
+  billedToLabel = 'Ditagihkan Kepada',
 
   // # Total
   total = '$1000.00',
@@ -121,12 +121,12 @@ export function ReceiptPaperTemplate({
 
   // # Discount
   discount = '',
-  discountLabel = 'Discount',
+  discountLabel = 'Diskon',
   showDiscount = true,
 
   // # Adjustment
   adjustment = '',
-  adjustmentLabel = 'Adjustment',
+  adjustmentLabel = 'Penyesuaian',
   showAdjustment = true,
 
   // # Subtotal
@@ -135,11 +135,11 @@ export function ReceiptPaperTemplate({
   showSubtotal = true,
 
   showCustomerNote = true,
-  customerNoteLabel = 'Customer Note',
+  customerNoteLabel = 'Catatan',
   customerNote = DefaultPdfTemplateStatement,
 
   showTermsConditions = true,
-  termsConditionsLabel = 'Terms & Conditions',
+  termsConditionsLabel = 'Syarat & Ketentuan',
   termsConditions = DefaultPdfTemplateTerms,
 
   lines = [
@@ -154,22 +154,22 @@ export function ReceiptPaperTemplate({
 
   // Receipt Number
   showReceiptNumber = true,
-  receiptNumberLabel = 'Receipt Number',
+  receiptNumberLabel = 'No. Penjualan Tunai',
   receiptNumebr = '346D3D40-0001',
 
   // Receipt Date
   receiptDate = 'September 3, 2024',
   showReceiptDate = true,
-  receiptDateLabel = 'Receipt Date',
+  receiptDateLabel = 'Tanggal Transaksi',
 
   // Entries
-  lineItemLabel = 'Item',
-  lineQuantityLabel = 'Qty',
-  lineRateLabel = 'Rate',
+  lineItemLabel = 'Produk',
+  lineQuantityLabel = 'Kuantitas',
+  lineRateLabel = 'Harga',
   lineTotalLabel = 'Total',
 
   // # Line Discount
-  lineDiscountLabel = 'Discount',
+  lineDiscountLabel = 'Diskon',
   showLineDiscount = false,
   ...props
 }: ReceiptPaperTemplateProps) {
@@ -182,7 +182,7 @@ export function ReceiptPaperTemplate({
       <Stack spacing={24}>
         <Group align={'start'} spacing={10}>
           <Stack flex={1}>
-            <PaperTemplate.BigTitle title={'Receipt'} />
+            <PaperTemplate.BigTitle title={'Penjualan Tunai'} />
 
             <PaperTemplate.TermsList>
               {showReceiptNumber && (

@@ -1,0 +1,14 @@
+{
+  "sheet_name": "Buku Besar",
+  "date": "Tanggal",
+  "account_name": "Nama Akun",
+  "transaction_type": "Tipe transaksi",
+  "transaction_number": "No. Transaksi",
+  "description": "Deskripsi",
+  "credit": "Kredit",
+  "debit": "Debit",
+  "amount": "Jumlah",
+  "running_balance": "Saldo berjalan",
+  "opening_balance": "Saldo awal",
+  "closing_balance_for": "Saldo akhir {accountName}"
+}

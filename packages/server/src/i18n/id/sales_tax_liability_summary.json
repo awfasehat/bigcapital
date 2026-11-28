@@ -1,0 +1,9 @@
+{
+  "sheet_name": "Ringkasan kewajiban pajak penjualan",
+  "total": "Total",
+  "tax_name": "Nama Pajak",
+  "tax_percentage": "Persentase Pajak",
+  "taxable_amount": "Dasar Pengenaan Pajak",
+  "collected_tax": "Pajak Dipungut",
+  "tax_amount": "Jumlah Pajak"
+}

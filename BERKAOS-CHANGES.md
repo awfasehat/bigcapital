@@ -35,13 +35,19 @@ Copyright and license notices from upstream (AGPL-3.0) are kept, including the "
 | `packages/webapp/src/constants/languagesOptions.tsx` | "Bahasa Indonesia" option (Preferences, setup, create workspace) | Indonesian |
 | `packages/webapp/src/lang/en/index.json` | Added `berkaos.*` keys (sidebar descriptions, dashboard labels) | Berkaos strings are translatable |
 | `packages/server/src/modules/Organization/Organization.constants.ts`, `Organization/constants.ts` | `ACCEPTED_LOCALES` + `'id'` | Server must accept the Indonesian organization language. **The server image is now built from the fork.** |
+| `packages/server/src/i18n/id/*` | **New.** Indonesian server texts (844 strings, all 48 files): report titles/rows (Laba Rugi, Neraca, Arus Kas, Buku Besar, ...), transaction types, audit log, PDF/mail texts. Same terms as the webapp. Picked automatically from the `Accept-Language` header (= organization language cookie); missing keys fall back to `en` | Owner: reports in Indonesian |
+| `packages/server/src/modules/{SaleInvoices,SaleEstimates,SaleReceipts,CreditNotes,PaymentReceived}/constants.ts`, `SaleInvoices/utils.ts`, `SaleReceipts/utils.ts` | Default PDF labels → Indonesian (`Ditagihkan Kepada`, `Jatuh Tempo`, `Sisa Tagihan`, `Diskon`, ...) | The predefined "Standard Template" stores no labels, so these defaults are what its PDFs show |
+| `shared/pdf-templates/src/components/{Invoice,Estimate,Receipt,CreditNote,PaymentReceived}PaperTemplate.tsx` | Default label props, big titles (Tagihan, Penawaran, Penjualan Tunai, Nota Kredit, Pembayaran) and payment table headers → Indonesian | Indonesian PDFs |
+| `packages/webapp/src/containers/Sales/*/*Customize/constants.ts` (5 files) | Initial label values of the Customize template form → Indonesian | New templates start in Indonesian |
 | `.github/workflows/berkaos-build.yml` | **New.** Build webapp (and server when it changes) to GHCR, `linux/amd64` | Production images |
 
 ## Not changed (yet)
 - Dark mode (Berkaos theme applies to light mode only; the new sidebar is always light).
 - Setup wizard left panel logo (`SetupLeftSection.tsx`): it uses the white logo on a colored panel. Revisit after seeing it.
 - Invoice PDF template: check first whether branding can be set inside the app.
-- Server: only `ACCEPTED_LOCALES` (+ `id`). Server-side Indonesian texts (reports, PDF, emails in `packages/server/src/i18n`) are not translated yet, they fall back to English. Use `ghcr.io/awfasehat/bigcapital-server:berkaos`.
+- Emails: server mail texts are translated in `i18n/id`, but the email templates (`shared/email-components`) are not (owner does not use email).
+- PDF labels are now Indonesian **regardless of the organization language** (Berkaos only uses Indonesian). Templates already saved via Customize keep their stored labels.
+- Use `ghcr.io/awfasehat/bigcapital-server:berkaos`.
 
 ## Updating to a new upstream version
 1. Back up the production database (all databases + garage volume).

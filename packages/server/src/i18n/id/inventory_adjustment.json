@@ -1,0 +1,14 @@
+{
+  "decrement": "Pengurangan",
+  "increment": "Penambahan",
+  "field.date": "Tanggal Penyesuaian",
+  "field.type": "Tipe penyesuaian",
+  "field.type.increment": "Penambahan",
+  "field.type.decrement": "Pengurangan",
+  "field.adjustment_account": "Akun penyesuaian",
+  "field.reason": "Alasan",
+  "field.reference_no": "No. Referensi",
+  "field.description": "Deskripsi",
+  "field.published_at": "Diterbitkan",
+  "field.created_at": "Dibuat"
+}

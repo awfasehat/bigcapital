@@ -1,0 +1,10 @@
+{
+  "date": "Tanggal",
+  "transaction_type": "Tipe transaksi",
+  "transaction_number": "No.",
+  "description": "Deskripsi",
+  "account_code": "Kode Akun",
+  "account_name": "Akun",
+  "debit": "Debit",
+  "credit": "Kredit"
+}

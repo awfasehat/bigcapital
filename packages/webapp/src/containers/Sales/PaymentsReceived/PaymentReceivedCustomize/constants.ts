@@ -12,18 +12,18 @@ export const initialValues = {
 
   // Top details.
   showPaymentReceivedNumber: true,
-  paymentReceivedNumberLabel: 'Payment number',
+  paymentReceivedNumberLabel: 'No. Pembayaran',
 
   // Payment date
   showPaymentReceivedDate: true,
-  paymentReceivedDateLabel: 'Date of Issue',
+  paymentReceivedDateLabel: 'Tanggal',
 
   // Company address
   showCompanyAddress: true,
 
   // Customer address
   showCustomerAddress: true,
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Subtotal
   showSubtotal: true,

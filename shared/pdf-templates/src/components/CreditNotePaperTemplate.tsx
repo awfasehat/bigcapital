@@ -90,13 +90,13 @@ export function CreditNotePaperTemplate({
   companyLogoUri = '',
 
   // # Credit Note number
-  creditNoteNumberLabel = 'Credit Note Number',
+  creditNoteNumberLabel = 'No. Nota Kredit',
   creditNoteNumebr = '346D3D40-0001',
   showCreditNoteNumber = true,
 
   // # Credit Note date
   creditNoteDate = 'September 3, 2024',
-  creditNoteDateLabel = 'Credit Note Date',
+  creditNoteDateLabel = 'Tanggal Nota Kredit',
   showCreditNoteDate = true,
 
   // Address
@@ -106,12 +106,12 @@ export function CreditNotePaperTemplate({
   showCompanyAddress = true,
   companyAddress = DefaultPdfTemplateAddressBilledFrom,
 
-  billedToLabel = 'Billed To',
+  billedToLabel = 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel = 'Item',
-  lineQuantityLabel = 'Qty',
-  lineRateLabel = 'Rate',
+  lineItemLabel = 'Produk',
+  lineQuantityLabel = 'Kuantitas',
+  lineRateLabel = 'Harga',
   lineTotalLabel = 'Total',
 
   // Subtotal
@@ -127,10 +127,10 @@ export function CreditNotePaperTemplate({
   // Customer Note
   showCustomerNote = true,
   customerNote = '',
-  customerNoteLabel = 'Customer Note',
+  customerNoteLabel = 'Catatan',
 
   // Terms & Conditions
-  termsConditionsLabel = 'Terms & Conditions',
+  termsConditionsLabel = 'Syarat & Ketentuan',
   showTermsConditions = true,
   termsConditions = DefaultPdfTemplateTerms,
 
@@ -154,7 +154,7 @@ export function CreditNotePaperTemplate({
       <Stack spacing={24}>
         <Group align="start" spacing={10}>
           <Stack flex={1}>
-            <PaperTemplate.BigTitle title={'Credit Note'} />
+            <PaperTemplate.BigTitle title={'Nota Kredit'} />
 
             <PaperTemplate.TermsList>
               {showCreditNoteNumber && (

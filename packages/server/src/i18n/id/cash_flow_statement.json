@@ -1,0 +1,18 @@
+{
+  "operating_activities": "AKTIVITAS OPERASI",
+  "net_income": "Laba Bersih",
+  "operating_accounts": "Penyesuaian laba bersih dari aktivitas operasi.",
+  "net_cash_operating": "Kas bersih dari aktivitas operasi",
+  "investment_activities": "AKTIVITAS INVESTASI",
+  "net_cash_investing": "Kas bersih dari aktivitas investasi",
+  "financial_activities": "AKTIVITAS PENDANAAN",
+  "net_cash_financing": "Kas bersih dari aktivitas pendanaan",
+  "cash_beginning_period": "Kas awal periode",
+  "net_cash_increase": "KENAIKAN KAS BERSIH PERIODE INI",
+  "cash_end_period": "KAS AKHIR PERIODE",
+  "account_name": "Nama Akun",
+  "total": "Total",
+  "sheet_name": "Laporan Arus Kas",
+  "from_date": "Dari",
+  "to_date": "Sampai"
+}

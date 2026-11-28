@@ -1,0 +1,8 @@
+{
+  "sheet_name": "Ringkasan persediaan",
+  "item_name": "Nama Produk",
+  "opening_stock": "Stok awal",
+  "quantity_in": "Jumlah masuk",
+  "quantity_out": "Jumlah keluar",
+  "closing_stock": "Stok akhir"
+}

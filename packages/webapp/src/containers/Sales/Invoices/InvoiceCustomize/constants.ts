@@ -14,24 +14,24 @@ export const initialValues = {
 
   // Top details.
   showInvoiceNumber: true,
-  invoiceNumberLabel: 'Invoice number',
+  invoiceNumberLabel: 'No. Tagihan',
 
   // Issue date
   showDateIssue: true,
-  dateIssueLabel: 'Date of Issue',
+  dateIssueLabel: 'Tanggal',
 
   // Due date.
   showDueDate: true,
-  dueDateLabel: 'Due Date',
+  dueDateLabel: 'Jatuh Tempo',
 
   // Addresses
   showCustomerAddress: true,
   showCompanyAddress: true,
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   // Totals
@@ -40,26 +40,26 @@ export const initialValues = {
 
   // Discount
   showDiscount: true,
-  discountLabel: 'Discount',
+  discountLabel: 'Diskon',
 
   showTaxes: true,
 
   showTotal: true,
   totalLabel: 'Total',
 
-  paymentMadeLabel: 'Payment Made',
+  paymentMadeLabel: 'Sudah Dibayar',
   showPaymentMade: true,
 
   // Due amount
-  dueAmountLabel: 'Due Amount',
+  dueAmountLabel: 'Sisa Tagihan',
   showDueAmount: true,
 
   // Footer paragraphs.
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
   showTermsConditions: true,
 
   // Statement
-  statementLabel: 'Statement',
+  statementLabel: 'Keterangan',
   showStatement: true,
 };
 

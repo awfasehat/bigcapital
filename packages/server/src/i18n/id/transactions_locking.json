@@ -1,0 +1,9 @@
+{
+  "module.sales.label": "Penjualan",
+  "module.purchases.label": "Pembelian",
+  "module.financial.label": "Akuntansi",
+  "module.all_transactions": "Semua Transaksi",
+  "module.sales.desc": "Tagihan penjualan, penjualan tunai, nota kredit, penerimaan pembayaran pelanggan, dan saldo awal pelanggan.",
+  "module.purchases.desc": "Tagihan pembelian, pembayaran ke supplier, nota debit, dan saldo awal supplier.",
+  "module.financial.desc": "Jurnal umum, biaya, dan penyesuaian persediaan."
+}

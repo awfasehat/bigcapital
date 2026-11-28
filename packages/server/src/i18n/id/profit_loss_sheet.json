@@ -1,0 +1,17 @@
+{
+  "sheet_name": "Laba Rugi",
+  "income": "Pendapatan",
+  "cost_of_sales": "Harga pokok penjualan",
+  "gross_profit": "LABA KOTOR",
+  "expenses": "Biaya",
+  "net_operating_income": "LABA OPERASIONAL BERSIH",
+  "other_income": "Pendapatan Lain",
+  "other_expenses": "Biaya lain",
+  "net_income": "LABA BERSIH",
+  "account_name": "Nama Akun",
+  "total": "Total",
+  "percentage_of_income": "% dari Pendapatan",
+  "percentage_of_expenses": "% dari Biaya",
+  "percentage_of_column": "% Kolom",
+  "percentage_of_row": "% Baris"
+}

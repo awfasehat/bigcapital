@@ -101,12 +101,12 @@ export const defaultCreditNoteBrandingAttributes = {
   // # Company address
   showCompanyAddress: true,
   companyAddress: '',
-  billedToLabel: 'Billed To',
+  billedToLabel: 'Ditagihkan Kepada',
 
   // Entries
-  lineItemLabel: 'Item',
-  lineQuantityLabel: 'Qty',
-  lineRateLabel: 'Rate',
+  lineItemLabel: 'Produk',
+  lineQuantityLabel: 'Kuantitas',
+  lineRateLabel: 'Harga',
   lineTotalLabel: 'Total',
 
   // Total
@@ -123,13 +123,13 @@ export const defaultCreditNoteBrandingAttributes = {
   showCustomerNote: true,
   customerNote:
     'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-  customerNoteLabel: 'Customer Note',
+  customerNoteLabel: 'Catatan',
 
   // Terms & conditions
   showTermsConditions: true,
   termsConditions:
     'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.',
-  termsConditionsLabel: 'Terms & Conditions',
+  termsConditionsLabel: 'Syarat & Ketentuan',
 
   lines: [
     {
@@ -142,11 +142,11 @@ export const defaultCreditNoteBrandingAttributes = {
   ],
   // Credit note number.
   showCreditNoteNumber: true,
-  creditNoteNumberLabel: 'Credit Note Number',
+  creditNoteNumberLabel: 'No. Nota Kredit',
   creditNoteNumebr: '346D3D40-0001',
 
   // Credit note date.
   creditNoteDate: 'September 3, 2024',
   showCreditNoteDate: true,
-  creditNoteDateLabel: 'Credit Note Date',
+  creditNoteDateLabel: 'Tanggal Nota Kredit',
 };

@@ -1,0 +1,15 @@
+{
+  "sheet_name": "Detail Persediaan Produk",
+  "opening_balance": "Saldo awal",
+  "closing_balance": "Saldo Akhir",
+  "date": "Tanggal",
+  "transaction_type": "Tipe transaksi",
+  "transaction_number": "No. Transaksi",
+  "quantity": "Kuantitas",
+  "rate": "Harga",
+  "total": "Total",
+  "value": "Nilai",
+  "profit_margin": "Margin Laba",
+  "running_quantity": "Kuantitas berjalan",
+  "running_value": "Nilai Berjalan"
+}
