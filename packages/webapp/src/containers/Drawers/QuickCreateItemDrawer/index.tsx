@@ -32,7 +32,7 @@ function QuickCreateItemDrawer({
       payload={payload}
     >
       <DrawerSuspense>
-        <QuickCretaeItemDrawerContent itemName={payload.name} />
+        <QuickCretaeItemDrawerContent itemName={payload?.name} />
       </DrawerSuspense>
     </Drawer>
   );

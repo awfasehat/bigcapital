@@ -135,7 +135,8 @@ function withItemsSuggestLogic<C extends ComponentType<any>>(
     const handleCreateItemSelect = useCallback(
       (item: ItemSuggestModel | Partial<ItemSuggestModel>) => {
         if (!('id' in item) || !item.id) {
-          openDrawer(DRAWERS.QUICK_CREATE_ITEM);
+          // Berkaos: prefill the drawer with the typed name.
+          openDrawer(DRAWERS.QUICK_CREATE_ITEM, { name: item.name ?? '' });
         }
       },
       [openDrawer],
@@ -165,6 +166,19 @@ function withItemsSuggestLogic<C extends ComponentType<any>>(
       createNewItemFromQuery: maybeCreateNewItemFromQuery,
       createNewItemPosition: 'top' as const,
       ...suggestProps,
+      // Berkaos: a caller's `onItemSelect` (e.g. the entries table cell) replaced the library's
+      // handler, so picking "Create ..." never reached `onCreateItemSelect`. Route it here.
+      ...((suggestProps as any).onItemSelect
+        ? {
+            onItemSelect: (item: any, event?: any) => {
+              if (!item || !item.id) {
+                handleCreateItemSelect(item || {});
+                return;
+              }
+              (suggestProps as any).onItemSelect(item, event);
+            },
+          }
+        : {}),
     } as ComponentProps<C>;
 
     return <Component {...processedSuggestProps} />;
